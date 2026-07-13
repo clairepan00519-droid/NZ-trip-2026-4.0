@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>謐境・南島 星穹冰河與曠野的雋永私藏</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --yellow:#f0e722; --blue:#5381ec; --pale:#c9e2e9; --teal:#54b9ac; --lime:#d1d32c; --sand:#f2f0c2;
+  --ink:#2f3a4a; --ink-soft:#6b7686; --cream:#fcfcfc; --card:#ffffff; --line:#eef1e6;
+  --coral:#ff8a72; --mint:#8fd6c3;
+  --shadow: 0 14px 30px -10px rgba(47,58,74,.15);
+  --shadow-sm: 0 4px 12px -6px rgba(47,58,74,.12);
+  --r-lg: 20px; --r-md: 16px; --r-sm: 10px;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{ margin:0; padding:0; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body{
+  font-family:'Zen Maru Gothic','Zen Kaku Gothic New',sans-serif;
+  background: radial-gradient(circle at 12% 8%, rgba(240,231,34,.15), transparent 40%),
+              radial-gradient(circle at 90% 4%, rgba(83,129,236,.1), transparent 38%),
+              var(--cream);
+  color:var(--ink); min-height:100vh; padding-bottom:110px;
+}
+.app{max-width:480px; margin:0 auto; position:relative; min-height:100vh;}
+
+/* ---------- Header ---------- */
+.header{
+  padding:22px 20px 18px; border-radius:0 0 32px 32px; color:#fff;
+  box-shadow: var(--shadow); position:relative; overflow:hidden;
+  transition: background-image 0.5s ease-in-out;
+}
+.header::after{ content:"⛰"; position:absolute; right:-10px; bottom:-30px; font-size:120px; opacity:.12; transform:rotate(-8deg); }
+.header .eyebrow{ font-size:12px; letter-spacing:.14em; opacity:.85; font-weight:500; position:relative; z-index:2; }
+.header h1{ margin:4px 0 10px; font-size:22px; font-weight:900; line-height:1.35; position:relative; z-index:2; }
+.header .dates{
+  display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.22);
+  backdrop-filter:blur(4px); padding:6px 14px; border-radius:999px; font-size:13px; font-weight:500; position:relative; z-index:2;
+}
+.header .stat-row{ display:flex; gap:10px; margin-top:16px; position:relative; z-index:2; }
+.header .stat b{display:block; font-size:16px;}
+.header .stat span{font-size:10.5px; opacity:.85;}
+
+/* ---------- Tabs ---------- */
+.tabbar-top{ display:flex; gap:4px; margin:16px 16px 6px; padding:4px; background:#fff; border-radius:999px; box-shadow:var(--shadow-sm); }
+.tabbar-top button{
+  flex:1; border:none; background:transparent; padding:8px 0; border-radius:999px; 
+  font-family:inherit; font-size:12px; font-weight:700; color:var(--ink-soft); 
+  cursor:pointer; transition:.2s; white-space: nowrap;
+}
+.tabbar-top button:active{transform: scale(.93);}
+.tabbar-top button.active{ background:linear-gradient(135deg, var(--blue), #7fa0f0); color:#fff; box-shadow:var(--shadow-sm); }
+.view{ display:none; padding:6px 16px 20px; animation:fade .3s ease; -webkit-overflow-scrolling: touch; }
+.view.active{display:block;}
+@keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+/* ---------- Day selector ---------- */
+.day-scroll{ display:flex; gap:8px; overflow-x:auto; padding:10px 2px 14px; scrollbar-width:none; -webkit-overflow-scrolling: touch; }
+.day-scroll::-webkit-scrollbar{display:none;}
+.day-chip{
+  flex:0 0 auto; background:#fff; border:2px solid transparent; border-radius:16px;
+  padding:8px 12px; text-align:center; cursor:pointer; box-shadow:var(--shadow-sm); min-width:56px; transition: transform .18s ease;
+}
+.day-chip:active{transform: scale(.92);}
+.day-chip .d{font-size:15px; font-weight:900; color:var(--ink);}
+.day-chip .m{font-size:9.5px; color:var(--ink-soft); font-weight:500;}
+.day-chip.active{border-color:var(--blue); background:linear-gradient(160deg,var(--sand),var(--pale)); transform: translateY(-2px) scale(1.05); box-shadow:0 8px 16px -6px rgba(83,129,236,.35);}
+.day-chip.active .d{color:var(--blue);}
+
+/* ---------- Adjusted Day Headers ---------- */
+.day-card-head{
+  background:var(--card); border-radius:var(--r-lg); padding:16px 18px; box-shadow:var(--shadow); margin-bottom:14px;
+  border-top: 4px solid transparent; border-image: linear-gradient(90deg, var(--yellow), var(--teal), var(--blue)) 1;
+}
+.day-card-head .region{font-size:18.5px; font-weight:900; color:var(--blue); letter-spacing:.02em; line-height:1.3;}
+.day-card-head .drive-info{font-size:11px; font-weight:700; color:var(--teal); margin-top:6px; display:inline-block; background:#e8f6f4; padding:4px 10px; border-radius:8px;}
+.day-card-head .gas-info{font-size:11px; font-weight:700; color:#c1502f; margin-top:6px; margin-left:4px; display:inline-block; background:#ffe1d6; padding:4px 10px; border-radius:8px;}
+.day-card-head h2{margin:10px 0 10px; font-size:14px; font-weight:700; color:var(--ink); line-height:1.4;}
+.day-desc-box{ font-size:12px; color:var(--ink-soft); margin-bottom:12px; line-height:1.6; padding:10px 12px; background:#f7f8f2; border-radius:8px; border-left:4px solid var(--blue); }
+.weather-strip{ display:flex; align-items:center; gap:10px; background:linear-gradient(120deg,var(--pale),var(--sand)); border-radius:var(--r-sm); padding:10px 12px; margin-top:6px; }
+.weather-strip .ico{font-size:22px;}
+.weather-strip .txt{font-size:12px; color:var(--ink); line-height:1.5;}
+.weather-strip b{font-size:14px; font-family:'Zen Kaku Gothic New', sans-serif;}
+.stay-line{ margin-top:10px; font-size:12.5px; color:var(--ink-soft); display:flex; gap:6px; align-items:center; }
+
+/* ---------- Spot Sub-tabs ---------- */
+.spot-subtabs{ display:flex; background:#f4f6f0; border-bottom:1px solid var(--line); padding:4px 8px 0; gap:4px; border-radius:var(--r-lg) var(--r-lg) 0 0; }
+.spot-subtab{ border:none; background:transparent; font-family:inherit; font-size:12px; font-weight:700; color:var(--ink-soft); padding:10px 14px; border-radius:10px 10px 0 0; cursor:pointer; transition:.2s; }
+.spot-subtab.active{ background:var(--card); color:var(--blue); box-shadow:0 -4px 10px -4px rgba(0,0,0,0.05); }
+.subtab-content{ display:none; }
+.subtab-content.active{ display:block; padding-top: 14px; }
+
+/* ---------- Apple Guide Style Spot Cards (Main Spots) ---------- */
+.guide-card{ background:var(--card); border-radius:var(--r-lg); overflow:hidden; box-shadow:var(--shadow); margin-bottom:18px; border:1px solid #f0f0f0; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.guide-card:active{ transform:scale(0.98); }
+.guide-header{ height:240px; position:relative; display:flex; align-items:flex-end; background-size:cover; background-position:center; cursor:pointer; }
+.guide-header::before{ content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%); }
+.guide-header-content{ position:relative; z-index:2; padding:16px; width:100%; color:#fff; }
+.guide-header-content .cat-label{ display:inline-block; font-size:10px; font-weight:700; padding:4px 10px; border-radius:999px; margin-bottom:8px; backdrop-filter:blur(4px); }
+.guide-header-content h3{ margin:0 0 4px; font-size:18px; font-weight:900; letter-spacing:0.02em; }
+.guide-header-content p.short-desc{ margin:0; font-size:12px; opacity:0.9; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.guide-header .chevron{ position:absolute; right:16px; bottom:16px; color:#fff; font-size:18px; font-weight:900; transition:transform 0.4s ease; }
+.guide-card.open .chevron{ transform:rotate(180deg); }
+.guide-details-wrap{ max-height:0; overflow:hidden; transition:max-height 0.4s ease; background:#fff; }
+.guide-card.open .guide-details-wrap{ max-height:2500px; }
+.guide-details{ padding:16px; }
+.own-badge{ position:absolute; top:12px; left:12px; z-index:2; background:rgba(255,255,255,.92); color:#3a7a4f; font-size:10px; font-weight:700; padding:4px 10px; border-radius:999px; display:flex; align-items:center; gap:3px; box-shadow: var(--shadow-sm); cursor:pointer; }
+
+/* Category Colors */
+.cat-food{background-color:rgba(255,177,153,0.9); color:#fff;}
+.cat-activity{background-color:rgba(84,185,172,0.9); color:#fff;}
+.cat-shopping{background-color:rgba(209,211,44,0.9); color:#fff;}
+.cat-attraction{background-color:rgba(83,129,236,0.9); color:#fff;}
+.cat-hotel{background-color:rgba(201,164,236,0.9); color:#fff;}
+.cat-transport{background-color:rgba(169,205,214,0.9); color:#fff;}
+.guide-details p.full-desc{ margin:0 0 12px; font-size:13px; color:var(--ink); line-height:1.7; text-align:justify; }
+.badges{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+.badge{font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; white-space:nowrap;}
+.b-eat{background:#ffe1d6; color:#c1502f;} .b-buy{background:var(--sand); color:#7a6a1f;} .b-photo{background:#e1ecff; color:#3a5fc4;}
+.info-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.info-item{ background:#f7f8f2; border-radius:var(--r-sm); padding:10px; }
+.info-item.full-w{ grid-column: 1 / -1; }
+.info-item .k{font-size:10px; color:var(--ink-soft); font-weight:500;}
+.info-item .v{font-size:12px; font-weight:900; margin-top:2px; white-space:nowrap;}
+.info-item.full-w .v{ white-space:normal; line-height:1.4;}
+.tip-box{ background:linear-gradient(120deg,#fff9e0,#fff); border:1px dashed #e7d98a; border-radius:var(--r-sm); padding:10px 12px; font-size:12px; color:#7a6a1f; margin-bottom:12px; line-height:1.6; }
+.tip-box b{color:#5c4d0f;}
+.park-box{ background:#eef4ff; border-radius:var(--r-sm); padding:10px 12px; font-size:12px; color:#3a5fc4; margin-bottom:12px; line-height:1.6; }
+.custom-info-box{ background:#fff0f5; border-left:4px solid #ff8a72; border-radius:4px 8px 8px 4px; padding:10px 12px; font-size:12px; color:#2f3a4a; margin-bottom:12px; line-height:1.6; position:relative; }
+.custom-info-box b{color:#c1502f;}
+.note-edit-area{ margin-bottom:12px; }
+.action-row{display:flex; gap:8px;}
+.btn{ flex:1; border:none; border-radius:999px; padding:12px 0; font-family:inherit; font-size:12.5px; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px; text-decoration:none; transition: transform .15s ease; }
+.btn:active{transform: scale(.94);}
+.btn-map{background:linear-gradient(135deg,var(--blue),#7fa0f0); color:#fff; box-shadow:var(--shadow-sm);}
+.btn-photo{background:#f2f3ec; color:var(--ink);}
+.photo-strip{display:flex; gap:8px; margin-top:12px; flex-wrap:nowrap; overflow-x:auto; padding-bottom:4px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+.photo-strip::-webkit-scrollbar{display:none;}
+.photo-item-wrap{position:relative; flex:0 0 auto;}
+.photo-item-wrap img{width:72px; height:72px; object-fit:cover; border-radius:12px; box-shadow:var(--shadow-sm); border:1px solid #eee;}
+
+/* Sub Spots */
+.sub-spot-card{ background:#fff; border-radius:var(--r-md); margin-bottom:12px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); border:1px solid #f0f0f0; overflow:hidden; }
+.sub-spot-header{ display:flex; gap:12px; padding:14px; align-items:flex-start; flex-direction:column; cursor:pointer; transition:background 0.2s; position:relative; }
+.sub-spot-header:active{ background:#f9f9f9; }
+.sub-spot-header-content{ width:100%; padding-right:20px;}
+.sub-spot-header-content h4{ margin:0 0 6px; font-size:15.5px; font-weight:900; color:var(--ink); }
+.sub-spot-header-content p.short-desc{ margin:0 0 8px; font-size:12px; color:var(--ink-soft); line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.sub-spot-header .chevron{ position:absolute; right:14px; top:18px; font-size:16px; color:var(--ink-soft); transition:transform 0.4s ease; }
+.sub-spot-card.open .chevron{ transform:rotate(180deg); }
+.mini-photo-strip{ display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; width:100%; padding-bottom:2px;}
+.mini-photo-strip::-webkit-scrollbar{display:none;}
+.mini-photo-strip img{ width:56px; height:56px; object-fit:cover; border-radius:10px; flex-shrink:0; box-shadow:var(--shadow-sm); border:1px solid var(--line); cursor:pointer; }
+.sub-spot-details-wrap{ max-height:0; overflow:hidden; transition:max-height 0.4s ease; }
+.sub-spot-card.open .sub-spot-details-wrap{ max-height:1500px; }
+.sub-spot-details{ padding:0 14px 16px; border-top:1px dashed #eee; margin-top:4px; padding-top:14px;}
+.dish-tag{display:inline-block; background:#ffe1d6; color:#c1502f; font-size:11.5px; font-weight:700; padding:6px 12px; border-radius:8px; margin:0 0 12px 0; line-height:1.4;}
+
+/* Modal */
+.attach-modal{ position:fixed; inset:0; background:rgba(20,24,32,.95); display:none; align-items:center; justify-content:center; z-index:99999; padding:24px; opacity:0; transition:opacity 0.3s ease; }
+.attach-modal.active{display:flex; opacity:1;}
+.attach-modal img{max-width:100%; max-height:85vh; border-radius:16px; box-shadow:0 20px 40px rgba(0,0,0,.4); transform:scale(0.95); transition:transform 0.3s ease;}
+.attach-modal.active img{transform:scale(1);}
+.attach-modal-close{ position:absolute; top:30px; right:20px; background:rgba(255,255,255,.2); color:#fff; border:none; width:40px; height:40px; border-radius:50%; font-size:18px; cursor:pointer; backdrop-filter:blur(4px); }
+
+/* Guide */
+.section-card{ background:var(--card); border-radius:var(--r-lg); padding:16px; margin-bottom:16px; box-shadow:var(--shadow); border:1px solid var(--line); }
+.section-card h3{margin:0 0 4px; font-size:15.5px; font-weight:900; display:flex; align-items:center; gap:6px;}
+.section-card .sub{font-size:11.5px; color:var(--ink-soft); margin-bottom:12px; line-height:1.5;}
+.pack-cat{margin-bottom:14px;}
+.pack-cat > .cat-title{font-size:12.5px; font-weight:700; color:var(--blue); margin-bottom:8px; display:flex; align-items:center; gap:5px;}
+.pack-item{ display:flex; align-items:center; gap:8px; background:#f7f8f2; border-radius:var(--r-sm); padding:8px 10px; margin-bottom:6px; position:relative; }
+.pack-item input[type=checkbox]{width:18px; height:18px; accent-color:var(--blue); flex:none;}
+.pack-item .name{flex:1; font-size:13px;}
+.pack-item.checked .name{text-decoration:line-through; color:#b7bcaf;}
+.qty{display:flex; align-items:center; gap:6px;}
+.qty button{ width:22px; height:22px; border-radius:50%; border:none; background:var(--pale); font-weight:900; cursor:pointer; font-size:13px; color:var(--ink); }
+.qty span{font-size:12px; font-weight:700; min-width:14px; text-align:center;}
+.del{background:none; border:none; color:#d98a8a; font-size:16px; cursor:pointer; padding:0 2px;}
+.add-row{display:flex; gap:8px; margin-top:6px;}
+.add-row input{ flex:1; border:1.5px solid var(--line); border-radius:999px; padding:9px 14px; font-size:12.5px; font-family:inherit; outline:none; }
+.add-row input:focus{border-color:var(--blue);}
+.add-row button{ background:var(--yellow); border:none; border-radius:999px; width:38px; font-weight:900; font-size:16px; cursor:pointer; color:#5c5300; }
+.rule-item{display:flex; gap:8px; font-size:12.5px; line-height:1.7; margin-bottom:8px; color:var(--ink);}
+.rule-item .dot{color:var(--coral); font-weight:900;}
+
+/* Route Map & Docs Info */
+.doc-item{ display:flex; align-items:center; justify-content:space-between; background:#f7f8f2; border-radius:var(--r-sm); padding:11px 13px; margin-bottom:8px; }
+.doc-item .l{display:flex; gap:10px; align-items:center;}
+.doc-item .l .ic{font-size:20px;}
+.doc-item .l .t{font-size:12.8px; font-weight:700;}
+.doc-item .l .s{font-size:10.5px; color:var(--ink-soft); line-height:1.4; margin-top:2px;}
+.doc-item .chip{background:var(--mint); color:#22513f; font-size:10.5px; font-weight:700; padding:5px 10px; border-radius:999px; white-space:nowrap;}
+
+.flight-box{ background: linear-gradient(135deg, #eef4ff, #ddecff); border:1px solid #c9e2e9; border-radius: var(--r-md); padding:14px; margin-bottom:12px; }
+.flight-box .ftitle{font-size:14.5px; font-weight:900; color:var(--blue); margin-bottom:10px; display:flex; align-items:center; gap:6px;}
+.flight-row{display:flex; justify-content:space-between; font-size:12px; color:var(--ink); margin-bottom:6px;}
+.flight-row span:first-child{color:var(--ink-soft); font-weight:700; min-width:60px;}
+.flight-row span:last-child{font-weight:700; text-align:right;}
+.transit-badge{ display:inline-block; background:#ffe1d6; color:#c1502f; padding:2px 6px; border-radius:4px; font-size:10px; margin-top:2px;}
+
+/* Enhanced Weather tab */
+.weather-day{ background:var(--card); border-radius:var(--r-md); padding:14px; margin-bottom:12px; box-shadow:var(--shadow-sm); border:1px solid var(--line); }
+.weather-day .w-top{ display:flex; align-items:center; gap:12px; margin-bottom:10px; border-bottom:1px dashed #eee; padding-bottom:10px;}
+.weather-day .date{width:48px; text-align:center;}
+.weather-day .date b{display:block; font-size:16px;}
+.weather-day .date span{font-size:9.5px; color:var(--ink-soft);}
+.weather-day .ico{font-size:32px; width:40px; text-align:center;}
+.weather-day .mid{flex:1;}
+.weather-day .mid .place{font-size:14px; font-weight:900; white-space:nowrap;}
+.weather-day .mid .w-desc{font-size:11.5px; font-weight:700; color:var(--blue); margin-top:2px;}
+.weather-day .temps{text-align:right; font-size:18px; font-weight:900;}
+.weather-day .w-bot{ font-size:11.5px; color:var(--ink-soft); line-height:1.6; display:flex; flex-wrap:wrap; gap:8px 16px;}
+.weather-day .w-bot span{ display:flex; align-items:center; gap:4px; }
+.astro-box{ background: linear-gradient(135deg, var(--teal), var(--blue)); color: #fff; border-radius: 8px; padding: 10px 14px; margin-top: 10px; font-size: 11.5px; display: flex; justify-content: space-between; box-shadow: 0 4px 10px rgba(84, 185, 172, 0.2); border: 1px solid var(--pale); }
+.astro-box span{display:flex; align-items:center; gap:4px; font-weight:700; text-shadow: 0 1px 2px rgba(0,0,0,0.15);}
+.astro-box .mw{color:var(--yellow);}
+
+.map-wrap{background:var(--card); border-radius:var(--r-lg); padding:16px; box-shadow:var(--shadow); margin-top:16px; border:1px solid var(--line);}
+.source-note{font-size:10.5px; color:var(--ink-soft); text-align:center; margin-top:10px; line-height:1.6;}
+
+.live-tip-box { background:#fff9e0; border-left:3px solid var(--yellow); padding:10px 12px; font-size:12px; color:#7a6a1f; margin-top:12px; border-radius:6px; font-weight:700; line-height:1.5;}
+
+/* Bottom Nav */
+.bottom-nav{ position:fixed; left:50%; bottom:16px; transform:translateX(-50%); width:min(94%,440px); background:rgba(255,255,255,.95); backdrop-filter:blur(10px); border-radius:999px; box-shadow:0 14px 30px -10px rgba(47,58,74,.4); display:flex; padding:6px; z-index:9999; border:1px solid rgba(255,255,255,.6); }
+.bottom-nav button{ flex:1; border:none; background:transparent; padding:7px 0; border-radius:999px; display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; font-family:inherit; color:var(--ink-soft); transition:.2s; position:relative; }
+.bottom-nav button:active{transform: scale(.9);}
+.bottom-nav button .ic{font-size:18px; pointer-events:none;}
+.bottom-nav button .lb{font-size:10px; font-weight:900; pointer-events:none;}
+.bottom-nav button.active{background:linear-gradient(135deg,var(--blue),#7fa0f0); color:#fff; box-shadow:var(--shadow-sm);}
+.empty{text-align:center; padding:24px 10px; color:var(--ink-soft); font-size:12.5px;}
+.svg-map-container { border-radius: var(--r-md); padding: 0; margin-bottom: 12px; overflow: hidden; text-align: center; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Header -->
+  <div class="header" id="main-header" style="background-size: cover; background-position: center;">
+    <div class="eyebrow">SOUTH ISLAND, NEW ZEALAND</div>
+    <h1>謐境・南島<br>星穹冰河與曠野的雋永私藏</h1>
+    <div class="dates">📅 2026.09.11 出發 – 09.28 抵台・南島15天14夜</div>
+    <div class="stat-row">
+      <div class="stat"><b>15</b><span>南島天數</span></div>
+      <div class="stat"><b>7</b><span>住宿地</span></div>
+      <div class="stat"><b id="spotCount">--</b><span>精選推薦</span></div>
+    </div>
+  </div>
+
+  <!-- Top Tabs -->
+  <div class="tabbar-top">
+    <button class="tab-btn active" onclick="setTab('itinerary')">🚗 行程</button>
+    <button class="tab-btn" onclick="setTab('route')">🗺️ 環線</button>
+    <button class="tab-btn" onclick="setTab('guide')">🧳 指南</button>
+    <button class="tab-btn" onclick="setTab('weather')">☀️ 天氣</button>
+  </div>
+
+  <!-- ================= ITINERARY VIEW ================= -->
+  <div class="view active" id="view-itinerary">
+    <div class="day-scroll" id="dayScroll"></div>
+    <div id="dayContent"></div>
+  </div>
+
+  <!-- ================= ROUTE MAP VIEW ================= -->
+  <div class="view" id="view-route">
+    <div class="map-wrap" style="margin-top:0; padding-bottom:24px;">
+      <h3 style="margin:0 0 10px; font-size:18px; font-weight:900; text-align:center; color:var(--ink);">🚗 紐西蘭南島自駕路線環線</h3>
+      
+      <div id="nzSouthIslandHandDrawnMap" class="svg-map-container" style="position:relative;">
+        <img id="handDrawnMapImg" src="ChatGPT Image Jul 12, 2026, 01_53_41 PM_2.png" alt="紐西蘭南島自駕環線" style="width:100%; border-radius:var(--r-md); box-shadow:var(--shadow-sm); display:block;" onerror="this.style.display='none'; document.getElementById('mapFallback').style.display='block';">
+        <div id="mapFallback" style="display:none; padding:24px 16px; border:2px dashed #c9e2e9; border-radius:var(--r-md); background:#f7fbfd; text-align:center;">
+          <p style="font-size:13px; color:#2f3a4a; font-weight:700; line-height:1.6; margin-top:0;">⚠️ 找不到地圖圖片！<br><span style="font-size:11px; font-weight:400;">請點擊下方按鈕手動選擇：</span></p>
+          <input type="file" id="mapUploader" style="display:none;" accept="image/*" onchange="loadLocalMap(event)">
+          <button onclick="document.getElementById('mapUploader').click()" style="background:var(--blue); color:#fff; border:none; padding:10px 20px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer;">📁 手動載入圖片</button>
+        </div>
+      </div>
+      <a href="https://www.google.com/maps/dir/Queenstown+Airport/Wanaka/Lake+Tekapo/Aoraki+Mount+Cook+Village/Oamaru/Dunedin/Te+Anau/Queenstown" target="_blank" rel="noopener" class="btn btn-map" style="display:flex; margin-top:12px; text-decoration:none;">🗺️ 在 Google 地圖開啟完整環線</a>
+    </div>
+
+    <!-- Flights -->
+    <div class="section-card">
+      <h3>✈️ 飛航資訊</h3>
+      <div class="flight-box">
+        <div class="ftitle">🛫 去程航班 (中華航空 CI53)</div>
+        <div class="flight-row"><span>日期</span><span>2026.09.11 (五)</span></div>
+        <div class="flight-row"><span>出發</span><span>23:55 桃園機場 (TPE)</span></div>
+        <div class="flight-row"><span>轉機</span><span>布里斯本 (BNE)<br><span class="transit-badge">約停留 1.5-2 小時</span></span></div>
+        <div class="flight-row"><span>抵達</span><span>約 18:25 奧克蘭 (AKL) (+1日)</span></div>
+      </div>
+      <div class="flight-box">
+        <div class="ftitle">🛬 回程航班 (中華航空 CI54)</div>
+        <div class="flight-row"><span>日期</span><span>2026.09.27 (日)</span></div>
+        <div class="flight-row"><span>出發</span><span>20:35 奧克蘭 (AKL) 出發</span></div>
+        <div class="flight-row"><span>轉機</span><span>布里斯本 (BNE)<br><span class="transit-badge">約停留 1.5-2 小時</span></span></div>
+        <div class="flight-row"><span>抵達</span><span>約 05:25 抵達 桃園 (TPE) (+1日)</span></div>
+      </div>
+      <div class="source-note">※ 詳細時間請依最新電子機票為準。</div>
+    </div>
+
+    <!-- Docs -->
+    <div class="section-card">
+      <h3>📁 行程票券與住宿總匯</h3>
+      <div class="sub">可上傳憑證截圖。點擊「出示截圖」即可全螢幕放大給櫃檯人員確認！</div>
+      <div id="docsListWrap"></div>
+    </div>
+    
+    <!-- Gas -->
+    <div class="section-card">
+      <h3>⛽ 南島自駕建議加油策略</h3>
+      <div class="sub">南島油價城鎮差異大，建議利用大城市超市優惠券或平價站點。</div>
+      <div class="rule-item" style="flex-direction:column;">
+        <div style="display:flex; gap:8px;"><span class="dot">📍</span><span><b>Day 1 / 2 (Wanaka)</b>：機場取車後，於 Wanaka 的 BP 或市區加滿，備戰明日長途與山路。</span></div>
+        <a href="https://www.google.com/maps/search/BP+Wanaka" target="_blank" class="btn btn-map" style="display:inline-flex; width:auto; padding:6px 12px; font-size:11px; margin-left:18px; margin-top:4px;">🗺️ 導航至 BP Wanaka</a>
+      </div>
+      <div class="rule-item" style="flex-direction:column;">
+        <div style="display:flex; gap:8px;"><span class="dot">📍</span><span><b>Day 3 (Twizel)</b>：前往 Tekapo 前，推薦在 Twizel 的 NPD 加油站補給，通常麥肯齊盆地最便宜。</span></div>
+        <a href="https://www.google.com/maps/search/NPD+Twizel" target="_blank" class="btn btn-map" style="display:inline-flex; width:auto; padding:6px 12px; font-size:11px; margin-left:18px; margin-top:4px;">🗺️ 導航至 NPD Twizel</a>
+      </div>
+      <div class="rule-item" style="flex-direction:column;">
+        <div style="display:flex; gap:8px;"><span class="dot">📍</span><span><b>Day 6 / 7 (Oamaru)</b>：離開庫克山後，於 Oamaru 市區的 Z Energy 或 NPD 補滿。</span></div>
+        <a href="https://www.google.com/maps/search/NPD+Oamaru" target="_blank" class="btn btn-map" style="display:inline-flex; width:auto; padding:6px 12px; font-size:11px; margin-left:18px; margin-top:4px;">🗺️ 導航至 NPD Oamaru</a>
+      </div>
+      <div class="rule-item" style="flex-direction:column;">
+        <div style="display:flex; gap:8px;"><span class="dot">📍</span><span><b>Day 8 / 9 (Dunedin)</b>：Dunedin 油價相對便宜，強烈建議在 Pak'nSave 採買後領取 Voucher 並於旁邊加油！</span></div>
+        <a href="https://www.google.com/maps/search/Pak'nSave+Dunedin+Fuel" target="_blank" class="btn btn-map" style="display:inline-flex; width:auto; padding:6px 12px; font-size:11px; margin-left:18px; margin-top:4px;">🗺️ 導航至 Pak'nSave Fuel</a>
+      </div>
+      <div class="rule-item" style="flex-direction:column;">
+        <div style="display:flex; gap:8px;"><span class="dot">📍</span><span><b>Day 10 / 11 (Te Anau)</b>：進入峽灣前最後大鎮，務必在 Te Anau 的 NPD 加滿，峽灣內無加油站且極度昂貴。</span></div>
+        <a href="https://www.google.com/maps/search/NPD+Te+Anau" target="_blank" class="btn btn-map" style="display:inline-flex; width:auto; padding:6px 12px; font-size:11px; margin-left:18px; margin-top:4px;">🗺️ 導航至 NPD Te Anau</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= GUIDE VIEW ================= -->
+  <div class="view" id="view-guide">
+
+    <div class="section-card">
+      <h3>🎒 行李打包清單</h3>
+      <div class="sub">南島 9 月為初春，早晚溫差大、山區多風，建議洋蔥式穿搭。點擊項目可勾選完成。</div>
+      <div id="packListWrap"></div>
+    </div>
+
+    <div class="section-card">
+      <h3>🛍️ 紐西蘭購物清單</h3>
+      <div class="sub">記得預留行李空間＆秤重額度。您可以自行上傳商品截圖！</div>
+      <div id="shopListWrap"></div>
+    </div>
+
+    <div class="section-card">
+      <h3>📋 旅遊規範與提醒</h3>
+      <div class="sub">您可以自行新增行前準備規範或攜帶物品注意事項，並附上截圖（如海關申報單範例）。</div>
+      <div id="rulesListWrap"></div>
+    </div>
+    
+    <div style="text-align:center; margin-top:32px; margin-bottom:16px;">
+      <button onclick="window.print()" style="background:var(--ink); color:#fff; border:none; padding:12px 24px; border-radius:999px; font-weight:700; font-size:14px; cursor:pointer; box-shadow:var(--shadow-sm);">🖨️ 輸出/儲存行程 (PDF)</button>
+      <div class="source-note" style="margin-top:6px;">使用手機瀏覽器分享功能，可「加入主畫面」變為專屬 APP</div>
+    </div>
+  </div>
+
+  <!-- ================= WEATHER VIEW ================= -->
+  <div class="view" id="view-weather">
+    <div class="section-card" style="margin-bottom:14px;">
+      <h3>🌌 即時氣象與觀星穿搭指南</h3>
+      <div class="sub">串接 Open-Meteo 即時氣象，自動提供各城鎮目前的氣候數據與穿搭建議。</div>
+      <div class="add-row" style="margin-bottom:10px;">
+        <button onclick="loadLiveWeather()" style="flex:1; background:var(--blue); color:#fff; border:none; border-radius:999px; padding:10px 0; font-family:inherit; font-weight:700; font-size:12.5px; cursor:pointer; box-shadow:var(--shadow-sm);">🔄 取得最新即時氣象與穿搭</button>
+      </div>
+      <div id="liveWeatherList"></div>
+      <div class="source-note" id="liveWeatherTime">即時資料尚未更新</div>
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="setTab('itinerary')"><span class="ic">🚗</span><span class="lb">行程</span></button>
+    <button class="nav-btn" onclick="setTab('route')"><span class="ic">🗺️</span><span class="lb">環線</span></button>
+    <button class="nav-btn" onclick="setTab('guide')"><span class="ic">🧳</span><span class="lb">指南</span></button>
+    <button class="nav-btn" onclick="setTab('weather')"><span class="ic">☀️</span><span class="lb">天氣</span></button>
+  </div>
+</div>
+
+<!-- Modal for Images -->
+<div class="attach-modal" id="attachModal" onclick="closeAttachModal()">
+  <button class="attach-modal-close" onclick="event.stopPropagation(); closeAttachModal()">✕</button>
+  <img id="attachModalImg" src="" onclick="event.stopPropagation()">
+</div>
+
+<script>
+/* ============ HEADER IMAGES ============ */
+const headerBgs = [
+  {url:'https://redwhiteadventures.com/wp-content/uploads/2025/07/Pukaki-Kettle-Hole-Track-Mount-Cook-New-Zealand-15.webp', pos:'center 55%'},
+  {url:'https://www.outsidesports.co.nz/cdn/shop/articles/church-of-good-shepherd-new-zealand-m8y3_2239x.webp?v=1765414174', pos:'center 60%'},
+  {url:'https://www.earthtrekkers.com/wp-content/uploads/2023/11/Hooker-Valley-Track-Trail-Guide.jpg.optimal.jpg', pos:'center 45%'},
+  {url:'https://queenstown.skyline.co.nz/cdn-cgi/image/quality=75,width=1920,height=1080,f=auto,fit=cover/https://media.skyline.co.nz/queenstown/media/uploads/2023/11/12135919/Skyline-Queenstown_Gondola_Remarkables_M.png', pos:'center 50%'},
+  {url:'https://content.api.news/v3/images/bin/50c842e054f4428876bf516da4af98db', pos:'center 40%'}
+];
+document.addEventListener('DOMContentLoaded', () => {
+  const pick = headerBgs[Math.floor(Math.random() * headerBgs.length)];
+  const header = document.getElementById('main-header');
+  header.style.backgroundImage = `linear-gradient(180deg, rgba(83,129,236,0.25) 0%, rgba(47,58,74,0.75) 100%), url('${pick.url}')`;
+  header.style.backgroundPosition = pick.pos;
+});
+
+function loadLocalMap(e){
+  const f = e.target.files[0];
+  if(f){
+    document.getElementById('handDrawnMapImg').src = URL.createObjectURL(f);
+    document.getElementById('handDrawnMapImg').style.display = 'block';
+    document.getElementById('mapFallback').style.display = 'none';
+  }
+}
+
+/* ============ DATA ============ */
+const CAT = {
+  food:{label:'美食', cls:'cat-food', emoji:'🍽️'},
+  activity:{label:'活動／步道', cls:'cat-activity', emoji:'🥾'},
+  shopping:{label:'購物', cls:'cat-shopping', emoji:'🛍️'},
+  attraction:{label:'景點', cls:'cat-attraction', emoji:'🏞️'},
+  hotel:{label:'住宿', cls:'cat-hotel', emoji:'🏨'},
+  transport:{label:'交通', cls:'cat-transport', emoji:'✈️'},
+};
+
+function S(name, cat, desc, opts={}){
+  return Object.assign({name, cat, desc, tags:[], park:null, tip:null, dur:null, note:null, link:null, linkLabel:'查看網頁', img:null, hours:null, docMap:null, customInfo:null, recDishes:null, fullDesc:null}, opts);
+}
+
+const days = [
+{dayNum:'Flight', date:'9/11', weekday:'五', region:'啟程・飛向紐西蘭', enRegion:'Taipei → Auckland', drive:'✈️ 國際航班：飛行約 14 小時', title:'桃園機場出發，夜航直飛奧克蘭', dayDesc:'今晚從桃園機場搭乘華航班機經布里斯本前往奧克蘭，隔天（9/12）傍晚抵達後可於機場周邊或市區休息一晚，銜接隔天南島國內線。', wear:'機艙冷氣強，建議帶件薄毯', weatherIco:'✈️', spots:[S('CI53 TPE→BNE→AKL','transport','23:55桃園起飛，經布里斯本，隔日約18:25抵達奧克蘭。',{dur:'約14小時', fullDesc:'23:55 由桃園國際機場起飛，經布里斯本轉機，隔日（9/12）約18:25 抵達奧克蘭國際機場。建議提前報到，長程夜航準備頸枕。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Air_New_Zealand_A320-200_ZK-OAB_ZQN.jpg/640px-Air_New_Zealand_A320-200_ZK-OAB_ZQN.jpg'})], moreSpots: []},
+{dayNum:'1', date:'9/13', weekday:'日', region:'啟程・越嶺境', enRegion:'Queenstown → Wanaka', drive:'🚗 約 68 km / 1小時 10分', gas:'⛽ 取車後於 ZQN 或 Wanaka 加滿', title:'降落長白雲之鄉，初探 Lake Wanaka', dayDesc:'從 AKL 飛抵 Queenstown，越過 Cardrona Valley，以湖畔美景與經典漢堡拉開序幕', wear:'長袖＋防風外套，山區早晚偏涼', weatherIco:'⛅', spots:[
+  S('NZ617 AKL→ZQN','transport','10:25由奧克蘭起飛，12:20抵達皇后鎮。',{dur:'約1小時55分', fullDesc:'10:25 由奧克蘭起飛，12:20 抵達皇后鎮機場，為 Air New Zealand 國內航班。全程航程約兩小時，高空俯瞰南阿爾卑斯山脈景致絕佳。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Air_New_Zealand_A320-200_ZK-OAB_ZQN.jpg/640px-Air_New_Zealand_A320-200_ZK-OAB_ZQN.jpg'}), 
+  S('Cardrona Valley Road','attraction','連接皇后鎮與瓦納卡的高山山谷公路。',{tags:['必拍'], fullDesc:'連接皇后鎮與瓦納卡的高山山谷公路（Crown Range Road），為紐西蘭海拔最高的常規公路。沿途高山草原開闊，秋末初春時遠方山頭微帶積雪，是明信片等級的景觀公路。開車時需注意陡坡與連續彎路。', tip:'可在高處官方觀景點停車，拍攝髮夾彎山路與河谷地形。順光時段（中午前後）色彩層次最迷人。', park:'沿線設有數個專屬避車彎觀景台，山路陡峭請確認拉好手煞車。', img:'https://www.newzealand.com/assets/Tourism-NZ/Queenstown/img-1536923687-3874-29271-3168459346_753fccfc0d_o__aWxvdmVrZWxseQo_FocalPointCropWzM1MiwxMDI0LDM1LDUwLDc1LCJqcGciLDY1LDIuNV0.jpg'}), 
+  S('Lake Wanaka','attraction','紐西蘭第四大湖，清晨或傍晚湖面倒映雪山。',{tags:['必拍'], hours:'全天開放', fullDesc:'瓦納卡湖為紐西蘭第四大湖，景色比喧囂的皇后鎮更加開闊寧靜。清晨或傍晚時分，湖面宛如鏡面，可清晰倒映出遠方阿斯派林山國家公園的連綿雪山，非常適合沿著湖畔長廊悠閒漫步與攝影。', tip:'除了知名的「瓦納卡孤樹」，沿著湖畔木棧道往西走更能拍到無死角的雪山湖景。', img:'https://content.api.news/v3/images/bin/50c842e054f4428876bf516da4af98db'}), 
+  S('Glendhu Bay Lookout','attraction','瓦納卡湖西側的絕美觀景點。夕陽西下金黃光芒灑在對岸。',{tags:['必拍'], fullDesc:'位於瓦納卡湖西側約 10 分鐘車程的絕美觀景點。相較於市區，這裡能以更正面的角度遠眺巍峨雪山與蜿蜒湖灣。夕陽西下時，金黃色的光芒會灑在對岸山頭上，是當地攝影師最推崇的日落拍攝地。', tip:'下午 4 點後前往，逆光或側光下的湖面波光與山脈陰影線條非常立體。', img:'https://d3fphkxyf5o5bm.cloudfront.net/image-resize/format=webp,w=1200/QwRY54Li1HMwD7oNfoY3bIdv6sxUH1ANEP7VlwASyZ'}), 
+  S('Wanaka Apartment','hotel','今日住宿。湖畔新建度假社區，附室內溫水泳池。',{link:'https://www.airbnb.com.tw/rooms/835936560022815796', linkLabel:'查看 Airbnb 房源', fullDesc:'位於瓦納卡湖畔新建度假社區，Superhost 評等4.97分，步行5分鐘可達市區。2房1床，附設施包含室內恆溫泳池、水療池與健身房（皆可眺望湖景），公寓內附全套廚房、壁爐、專屬車位及滑雪／單車置物櫃。', img:'https://a0.muscache.com/im/pictures/miso/Hosting-835936560022815796/original/dd4fb9bb-715a-426e-ab37-cea8697a0aae.jpeg?im_w=720'})], 
+  moreSpots: [
+    S('機場周邊 Supermarket','shopping','落地後先在機場周邊的 Pak\'nSave 採買長途開車的水與零食。',{tags:['必買'], hours:'07:00–22:00', fullDesc:'落地後先在機場周邊的 Pak\'nSave 或 New World 大型超市採買長途開車的水、零食與自炊食材。因為隨後前進的瓦納卡、庫克山等山區物價較高且大賣場選擇較少，建議在此一次補齊。', img:'https://upload.wikimedia.org/wikipedia/commons/a/a5/Pak%27n_Save_Wanganui.JPG'}), 
+    S('Burger Club','food','人氣美式漢堡，嚴選草飼牛，肉汁飽滿。', {tags:['必吃'], hours:'11:30–21:00', fullDesc:'位於瓦納卡市區的人氣美式漢堡店。嚴選紐西蘭優質草飼牛與在地新鮮蔬菜，外皮烤得酥脆、肉汁飽滿。份量極為紮實，是長途駕車後迅速補充體力的最佳選擇。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cheeseburger_with_fries.jpg/640px-Cheeseburger_with_fries.jpg', customInfo:'⚠️ 尖峰時段需排隊20分以上', recDishes:'黑松露蘑菇起司堡'})]},
+{dayNum:'2', date:'9/14', weekday:'一', region:'尋幽・鑽石光', enRegion:'Wanaka', drive:'🚗 單趟約 30 km / 40分', title:'漫步 Rocky Mountain，尋味法式晨光', dayDesc:'登高俯瞰 Diamond Lake 與 Wanaka 湖景，穿插在地知名烘焙坊', wear:'排汗長袖＋防風外套＋登山鞋', weatherIco:'🌤️', spots:[
+  S('Diamond Lake & Rocky Mtn','activity','指標健行路線。陡升至山頂，可 360 度鳥瞰瓦納卡群山。',{tags:['必拍'],dur:'約2–3小時', hours:'全天開放', fullDesc:'瓦納卡指標性的徒步健行路線。步道極具層次感：第一階段為平緩的鑽石湖環線；第二階段上升至鑽石湖觀景台；最後陡升至 Rocky Mountain 山頂（海拔 775 公尺），可 360 度鳥瞰整片瓦納卡湖群山、克魯薩河谷及冰河地形遺跡。', tip:'若時間與體力允許，強烈建議直接攻頂 Rocky Mountain，攻頂段有多處土路與岩石，需穿著抓地力強的登山鞋。', park:'設有寬敞的免費專屬停車場，備有流動廁所。', docMap:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/wanaka-area/tracks/diamond-lake-and-rocky-mountain-tracks/', img:'https://images.hika.app/hikes/images/original/new-zealand/otago/diamond-lake-and-rocky-mountain-track.jpeg'}), 
+  S('Upper Clutha River Track','activity','沿克魯薩河的平緩步道。沿途河水呈現剔透湛藍色。',{tags:['必拍'], hours:'全天開放', fullDesc:'沿著紐西蘭水量最大的河流——克魯薩河所建的平緩徒步/單車道。沿途河水呈現不可思議的剔透湛藍色，兩岸初春時林木漸綠，走起來平舒放鬆，能近距離欣賞純淨的河岸生態。', img:'https://www.newzealand.com/assets/Tourism-NZ/Wanaka/img-1536921212-6476-20360-p-719AD18A-EF0A-41E2-6B640C81E94AD5DF-2544003__ExtRewriteWyJwbmciLCJqcGciXQ_aWxvdmVrZWxseQo_CropResizeWzE5MDAsMTAwMCw3NSwianBnIl0.jpg'}), 
+  S('Lake Hawea','attraction','瓦納卡姊妹湖，保留原始靜謐。湖水因深度更深呈深邃寶藍色。',{tags:['必拍'], fullDesc:'與瓦納卡湖僅一山之隔的姊妹湖，由於遊客大幅減少，這裡保留了更多原始與靜謐。哈威亞湖的湖水顏色因深度更深，呈現出更為深邃神祕的寶藍色，岸邊矗立著高聳的陡峭山壁，景致震撼。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkT3XGOA0yxemYMlmNtUii05ezWaIeXaON-ZMXA4wQxQ&s=10'}), 
+  S('Wanaka Apartment','hotel','連住第二晚。',{link:'https://www.airbnb.com.tw/rooms/835936560022815796', linkLabel:'查看 Airbnb 房源', fullDesc:'連住第二晚。房東 Shaun 為 Superhost，如需將床型改為兩張大床請提前聯繫房東安排清潔調整。', img:'https://a0.muscache.com/im/pictures/miso/Hosting-835936560022815796/original/dd4fb9bb-715a-426e-ab37-cea8697a0aae.jpeg?im_w=720'})], 
+  moreSpots: [
+    S('Pembroke Patisserie','food','傳奇法式烘焙坊。可頌與水果塔極具盛名。', {tags:['必吃'], hours:'08:00–14:00 (一二休)', fullDesc:'位於瓦納卡近郊小鎮 Albert Town 的傳奇法式烘焙坊。其傳統法式可頌、杏仁可頌與各式精緻水果塔在南島極具盛名，配上一杯香醇的白咖啡（Flat White），是健行後最完美的下午茶享受。', customInfo:'這間店常常大排長龍，建議早點出發以免品項賣光！', img:'https://www.pembrokepatisserie.co.nz/wp-content/uploads/2020/04/pembroke-patisserie-wanaka-catering-selection-sweet.jpg', recDishes:'法式杏仁可頌、卡士達塔'}), 
+    S('Charlie Brown Crepes','food','餐車廣場的法式可麗餅專賣店。現點現做，口味豐富。',{tags:['必吃'], hours:'09:00–20:00', fullDesc:'藏身於市區美食餐車廣場的法式可麗餅專賣店。主打現點現做的法式薄餅，不論是經典的焦糖蘋果、榛果可可甜口味，或者是融入紐西蘭起司與培根的鹹口味，都充滿濃郁的手作溫度。', img:'https://i0.wp.com/charliebrowncrepes.co.nz/wp-content/uploads/2025/10/Home_Top7-scaled.jpg?fit=2048%2C2560&ssl=1', recDishes:'焦糖蘋果薄餅'}), 
+    S('Muttonbird','food','創意歐陸與當代料理，擺盤如藝術品。',{tags:['必吃'], hours:'17:00–22:00', note:'強烈建議提前訂位', fullDesc:'主打創意歐陸與紐西蘭當代料理，餐點精緻且擺盤如藝術品，經常客滿需訂位。', img:'https://neatplaces.co.nz/cdn-cgi/image/format=auto,fit=cover,height=425,width=650//media/uploads/places/place/muttonbird/Muttonbird_-_WANAKA_38.jpg', recDishes:'季節分享盤'}), 
+    S('Francesca\'s Italian Kitchen','food','在地義式料理南霸天，柴燒窯烤披薩深受好評。',{tags:['必吃'], hours:'12:00–21:30', note:'強烈建議提前訂位', fullDesc:'當地的義式料理南霸天，其柴燒窯烤披薩與手工馬鈴薯麵疙瘩（Gnocchi）深受好評。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSS731UYBbmKVTXwzc3EKXsExogqT3mMTBXYGYei5MP_-lBk1ayHj9CoQM&s=10', recDishes:'木柴窯烤披薩、手工麵疙瘩'})]},
+{dayNum:'3', date:'9/15', weekday:'二', region:'越境・染星穹', enRegion:'Wanaka → Lake Tekapo', drive:'🚗 約 200 km / 2.5小時', gas:'⛽ 途經 Twizel 於 NPD 加滿', title:'穿梭 Lindis Pass，Tekapo 星光', dayDesc:'伴隨薰衣草香與鮮美鮭魚，越過壯麗隘口，迎接無垠星空', wear:'保暖外套＋圍巾，風大氣溫低', weatherIco:'⛅', spots:[
+  S('Wānaka Lavender Farm','attraction','在地薰衣草農場。設有花園、茶室，能近距離餵食草泥馬。',{tags:['必拍'], hours:'10:00–17:00', note:'春季門票約 $7 NZD', fullDesc:'佔地寬廣的在地薰衣草農場。雖然 9 月初春尚未進入紫色花海盛開期，但農場內設有精緻的鄉村花園、茶室，並販售純正的薰衣草精油商品、蜂蜜冰淇淋，還能近距離餵食草泥馬和小羊。', img:'https://static.wixstatic.com/media/5f2212_06583104873f4f998bf34cdc09229658~mv2.jpg/v1/fill/w_568,h_380,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/5f2212_06583104873f4f998bf34cdc09229658~mv2.jpg'}), 
+  S('Lindis Pass','attraction','連接奧塔哥與麥肯齊盆地的高山通道，擁有惡地金黃丘陵地形。',{tags:['必拍'], fullDesc:'連接奧塔哥與麥肯齊盆地的著名高山山口通道（海拔達 971 公尺）。這裡擁有極為獨特的惡地丘陵地形，山上覆蓋著金黃色的草本植物（Tussock），在陽光照射下會呈現如絲綢般的光影線條，冬天與初春時則可能覆蓋白雪，壯麗非凡。', tip:'山頂風大且氣溫驟降，下車記得穿大衣。官方觀景台設有一段短步道可爬上小山丘。', park:'山口最高點設有專屬免費停車場。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn22Xamf2PRFoVYt6rOfa_B9cUB3LwDglLx3WZgyimAGkn98eiFGdR2xWw&s=10'}), 
+  S('Lake Tekapo','attraction','麥肯齊盆地的明珠。夢幻「土耳其藍」湖水與牧羊人教堂。',{tags:['必拍'], fullDesc:'麥肯齊盆地的明珠。蒂卡波湖最著名的是其夢幻般的「土耳其藍」湖水，這是因為冰河融水夾帶了大量的微細岩粉懸浮在水中。背景襯托著高聳的阿爾卑斯山脈，湖畔還有指標性的牧羊人教堂。', img:'https://www.outsidesports.co.nz/cdn/shop/articles/church-of-good-shepherd-new-zealand-m8y3_2239x.webp?v=1765414174'}), 
+  S('Sunset Rock','attraction','蒂卡波當地人私藏的頂級日落觀景高地。',{tags:['必拍'], fullDesc:'蒂卡波當地人私藏的頂級日落觀景高地。位於小鎮後方的半山腰山頭，居高臨下，能同時將整片土耳其藍湖泊、牧羊人教堂以及背後整座被夕陽染成粉紅色的南阿爾卑斯雪山群峰盡收眼底。', tip:'建議在預計日落前 40 分鐘抵達。帶上相機腳架，用黃金光線拍攝牧羊人教堂與湖泊全景。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTlto7cMN_62cjmkAztGVa_g2lwh4n8PIRcc1arYiwcw&s=10'}), 
+  S('Starview 88 - Tekapo','hotel','今晚住宿。落地窗直面蒂卡波湖與雪山。',{link:'https://www.agoda.com/zh-tw/starview-88/hotel/lake-tekapo-nz.html', linkLabel:'查看 Agoda 房源', fullDesc:'位於 Lochinver Rise 高處的現代度假宅，挑高客廳＋壁爐，落地窗直面蒂卡波湖與雪山，距湖畔步行約15分鐘、距小鎮車程約3分鐘，離今日行程的 Sunset Rock 觀景點僅約1.6公里。天氣晴朗時建議夜間留意星空。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Church_of_the_Good_Shepherd_Tekapo.jpg/640px-Church_of_the_Good_Shepherd_Tekapo.jpg'})], 
+  moreSpots: [
+    S('Scroggin Coffee','food','木質調文青咖啡館。主打健康在地早午餐。',{tags:['必吃'], hours:'07:00–14:30', fullDesc:'瓦納卡市區極具質感的木質調文青咖啡館。主打健康、在地食材的早午餐與自家烘焙精品豆，出發跨區長途自駕前補充能量的首選。', img:'https://www.scrogginwanaka.co.nz/cdn/shop/files/Scroggin-205.jpg?v=1725840972&width=600', recDishes:'酪梨吐司、自製烘焙燕麥'}), 
+    S('High Country Salmon','food','高山鮭魚養殖場。可購買新鮮生魚片，戶外餵食鮭魚。',{tags:['必吃','必買'], hours:'09:00–17:00', fullDesc:'位於 Twizel 庫克山公路附近的冰河水高山鮭魚養殖場。肉質極度肥美緊實。可以現場購買超新鮮生魚片、鮭魚漢堡，還能走到戶外魚池免費拿飼料體驗餵食巨大的鮭魚。', img:'https://www.highcountrysalmon.co.nz/cdn/shop/files/Highcountry_Salmon-7542.jpg?v=1748402578&width=3840', recDishes:'鮭魚生魚片、漢堡'})]},
+{dayNum:'4', date:'9/16', weekday:'三', region:'仰星・觀天象', enRegion:'Lake Tekapo', drive:'🚗 單趟約 10 km / 15分', title:'Mt John 宇宙之眼，Lake Alexandrina', dayDesc:'沉浸於天文台的星穹視角，並在隱秘湖畔捕捉最純淨的自然光影', wear:'防風外套＋保暖帽，山頂溫差大', weatherIco:'☀️', spots:[
+  S('Mt John Summit Track','activity','環繞約翰山頂的景觀步道。擁有震撼的 360 度視角。',{tags:['必拍'],dur:'約2–3小時', fullDesc:'環繞約翰山頂的頂級景觀步道。山頂視野毫無遮蔽，擁有震撼的 360 度視角，可同時俯瞰碧藍的蒂卡波湖、寶藍的亞歷山德里納湖。', tip:'山頂完全暴露在風口中，即使是大晴天也往往狂風大作，防風防水外套、毛帽與太陽眼鏡為必備。', park:'步道口有免費停車場；若選擇開車上山頂需在山腳閘門支付道路使用費。', docMap:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/lake-tekapo-area/tracks/mount-john-summit-track/', img:'https://cdn.prod.rexby.com/image/9f8fa577cdd143059ad1f07343635b74?format=webp&width=1080&height=1350&quality=80'}), 
+  S('Mt John Observatory','attraction','坎特伯里大學天文觀測台。夜間可觀星。',{tags:['必拍'], hours:'咖啡廳 09:00–15:00', note:'開車上山需收費', fullDesc:'坎特伯里大學設於紐西蘭的重要天文研究觀測台。由於蒂卡波屬於國際黑暗天空保護區，這裡擁有全紐西蘭最純淨、無光害的星空環境。夜間可報名參加專業觀星導覽。', img:'https://cloudfront-ap-southeast-2.images.arcpublishing.com/nzme/SBRRQJLB47WWHMFRG7BH3BPOS4.jpg'}), 
+  S('Lake Alexandrina','attraction','蒂卡波湖旁的私房隱密湖泊。深邃寶藍色，嚴禁動力船進入。',{fullDesc:'距離蒂卡波湖僅約 15 分鐘車程的私房隱密湖泊。不同於蒂卡波湖的冰河懸浮土耳其藍，這座湖是純淨的地下泉水與雨水匯集，湖水呈深邃清透的寶藍色，嚴禁任何動力船隻進入，是尋求極致安寧的世外桃源。', img:'https://cdn.sanity.io/images/n1o990un/production/0bfb837ba10be9becbf00dda9b661028527416ac-1600x1200.jpg?auto=format&fit=max&w=3840'}), 
+  S('Starview 88 - Tekapo','hotel','連住第二晚。',{link:'https://www.agoda.com/zh-tw/starview-88/hotel/lake-tekapo-nz.html', linkLabel:'查看 Agoda 房源', fullDesc:'連住第二晚。2晚為最低住宿晚數要求，退房前記得 check-out 時間（通常上午10點前）。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Church_of_the_Good_Shepherd_Tekapo.jpg/640px-Church_of_the_Good_Shepherd_Tekapo.jpg'})], 
+  moreSpots: [
+    S('The Greedy Cow Cafe','food','人氣溫馨早餐店。主打大份量英式傳統早餐與帕尼尼。',{tags:['必吃'], hours:'07:30–14:00', fullDesc:'蒂卡波小鎮上極受歡迎的溫馨早餐店。主打大份量的英式傳統早餐、香煎培根與現做帕尼尼。店內氣氛輕快，咖啡水準極高，是開啟一天步道行程的最佳起點。', img:'https://static.wixstatic.com/media/db1de0_39f47fad88b6491380d9b51bb9c94724~mv2.jpg/v1/fill/w_1920,h_1200,al_c,q_90/Greedy-Cow-Featured-Image-2.jpg', recDishes:'Big Breakfast、現做帕尼尼'})]},
+{dayNum:'5', date:'9/17', weekday:'四', region:'湛藍・雪之巔', enRegion:'Tekapo → Mt Cook', drive:'🚗 約 105 km / 1.5小時', title:'Lake Pukaki 蒂芬妮藍與庫克山', dayDesc:'品嚐高山鮭魚，沿著極致湛藍的湖畔公路，直抵雪山腳下', wear:'厚外套＋手套，山區可能低於0°C', weatherIco:'❄️', spots:[
+  S('Peter\'s Lookout','attraction','公路中途景觀台。拍攝南島經典「寂寞公路延伸至雪山」取景點。',{tags:['必拍'], fullDesc:'沿著普卡基湖西側通往庫克山村（Mount Cook Road）公路上的中途景觀台。這裡是拍攝南島經典「寂寞景觀公路延伸至遠方巍峨雪山」畫面最著名的取景點，能完美捕捉台地地形、牛奶藍湖水與庫克山主峰的比例。', park:'設有專屬的狹長形免費停車場', img:'https://www.weseektravel.com/wp-content/uploads/2020/04/PETERS-LOOKOUT-ROAD-TO-MOUNT-COOK-6570-e1623502991290.jpg'}), 
+  S('Lake Pukaki','attraction','最美冰河湖。牛奶藍湖水，天氣晴朗時可見庫克山主峰。',{tags:['必拍'], fullDesc:'被譽為全紐西蘭最美麗的冰河湖。普卡基湖的面積巨大，其標誌性的「牛奶藍」湖水顏色比蒂卡波湖更為濃郁迷人。天氣晴朗時，紐西蘭最高峰——海拔 3,724 公尺的庫克山主峰會端正地矗立在湖泊的正中央。', img:'https://redwhiteadventures.com/wp-content/uploads/2025/07/Pukaki-Kettle-Hole-Track-Mount-Cook-New-Zealand-15.webp'}), 
+  S('Glentanner Lookout','attraction','國家公園邊界停靠點。宏偉的塔斯曼河谷沖積扇一覽無遺。',{tags:['必拍'], fullDesc:'接近庫克山國家公園邊界的大型路邊停靠景觀點。隨著車速推進，庫克山巨大的山體與冰河斷崖會逐漸在擋風玻璃前逼近放大，這裡視野開闊，能拍攝到廣闊的塔斯曼河谷沙洲沖積扇地形。', img:'https://cdn.prod.rexby.com/image/00230bda2de6470981e35f8aced19efd?format=webp&width=1080&height=1350&quality=80'}), 
+  S('Kea Point','activity','平緩親民景觀步道。終點觀景台可俯瞰穆勒冰河湖。',{tags:['必拍'],dur:'來回約2小時', fullDesc:'庫克山國家公園內一條平緩、難度極低的親民景觀步道。從 White Horse Hill 停車場出發，沿著古老的冰磧平原前進，終點為木製觀景台。在此可居高臨下俯瞰穆勒冰河湖的灰色懸浮冰水，並近距離瞻仰庫克山主峰。', tip:'傍晚時分前來，有機會捕捉到夕陽將庫克山雪白山頭染成耀眼金紅色的「日照金山」奇景。', docMap:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/tracks/kea-point-track/', img:'https://www.alpineluxurytours.co.nz/wp-content/uploads/2023/07/aoraki-mount-cook-hooker-valley-hike-1.jpg'}), 
+  S('Mt Cook Motels','hotel','今晚住宿，庫克山國家公園下村，附獨立廚房適合自炊。',{link:'https://www.hermitage.co.nz/stay/mt-cook-motels/', linkLabel:'查看房源官網', fullDesc:'今晚住宿，位於庫克山國家公園下村，距 Hermitage Hotel 約800公尺，附獨立廚房、客廳與戶外露台，適合自炊。提醒：5–9月期間須至 Hermitage Hotel 辦理入住。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Lake_Pukaki_and_Mount_Cook.jpg/640px-Lake_Pukaki_and_Mount_Cook.jpg'})], 
+  moreSpots: [
+    S('Mt Cook Salmon Shop','food','普卡基湖畔傳奇鮭魚店。吃現切生魚片眺望牛奶藍湖水。',{tags:['必吃','必買'], hours:'08:30–17:30', fullDesc:'坐落於普卡基湖畔的傳奇鮭魚店。這裡售賣的鮭魚是在海拔更高、水流更湍急的庫克山冰河渠道中養殖。肉質鮮甜毫無腥味。一邊坐在湖畔長椅吃著現切生魚片，一邊眺望藍色湖水與遠方的庫克山，是最頂級的享受。', img:'https://media-cdn.tripadvisor.com/media/photo-m/1280/14/e4/f9/be/mount-cook-alpine-salmon.jpg', recDishes:'高山冰河鮭魚生魚片'})]},
+{dayNum:'6', date:'9/18', weekday:'五', region:'履冰・踏雪賦', enRegion:'Mt Cook', drive:'🚗 單趟約 5 km / 10分', title:'步入冰河之境，Hooker Valley 史詩', dayDesc:'穿上冰爪挑戰冰川健行，深入 Hooker Valley 捕捉震撼冰雪構圖', wear:'防水防風外套＋保暖層＋登山鞋', weatherIco:'🌤️', spots:[
+  S('Hooker Valley Track','activity','最著名景觀步道。依序跨越三座吊橋，終點冰河湖。',{tags:['必拍'],dur:'來回約3-4小時', note:'全長約10公里', fullDesc:'全紐西蘭最著名、被公認景觀價值最高的步道。步道全程修築平整，沿途會依序跨越三座壯觀的鋼索吊橋，橫跨湍急的胡克河，終點是胡克冰河湖。初春時節，湖面上常漂浮著從冰河斷裂崩塌的巨大藍色浮冰，景象如北極般震撼。', tip:'吊橋上風勢極強且容易搖晃。強烈建議早上 8 點前清晨出發，此時高山氣流最穩定、遊客稀少。', park:'步道起點位於 White Horse Hill 營地停車場，設有公廁與飲水機。', docMap:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/tracks/hooker-valley-track/', img:'https://www.earthtrekkers.com/wp-content/uploads/2023/11/Hooker-Valley-Track-Trail-Guide.jpg.optimal.jpg'}), 
+  S('Mt. Cook 冰川健行','activity','直升機引導冰河健行或塔斯曼冰河船體驗。降落冰河探索藍色冰洞。',{note:'極度依賴天候狀況。強烈建議報名早班場次。', fullDesc:'庫克山區最震撼的直升機引導冰河健行（Heli-Hike）或塔斯曼冰河船體驗。搭乘直升機飛越宏偉的冰川裂隙，降落在潔白無瑕的塔斯曼冰河上，在專業嚮導帶領下穿上冰爪，探索神秘的藍色冰洞與冰晶地貌。', img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/7b/10/6f/getlstd-property-photo.jpg?w=1200&h=-1&s=1'}), 
+  S('Mt Cook Motels','hotel','連住第二晚。',{link:'https://www.hermitage.co.nz/stay/mt-cook-motels/', linkLabel:'查看房源官網', fullDesc:'連住第二晚。附近 Chamois Bar & Grill 供應酒吧簡餐，下午4點後營業，可作為晚餐備案。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Lake_Pukaki_and_Mount_Cook.jpg/640px-Lake_Pukaki_and_Mount_Cook.jpg'})], 
+  moreSpots: []},
+{dayNum:'7', date:'9/19', weekday:'六', region:'跨域・遇藍影', enRegion:'Mt Cook → Oamaru', drive:'🚗 約 205 km / 2.5小時', gas:'⛽ Oamaru 市區 Z Energy 補滿', title:'辭別 Tasman Glacier，企鵝奇遇', dayDesc:'從冰川退回東海岸，走入 Oamaru 的歷史街區與可愛藍企鵝相遇', wear:'外套可隨氣溫調整，沿海歐瑪魯較溫和', weatherIco:'⛅', spots:[
+  S('Tasman Glacier View','activity','短程健行景觀步道。觀景台可居高臨下俯瞰冰河末端。',{tags:['必拍'], dur:'約40–50分鐘', fullDesc:'位於庫克山另一側的短程健行景觀步道。需要攀爬一段由岩石鋪設的台階台地，攻頂後的觀景台可居高臨下俯瞰全紐西蘭最長的冰河——塔斯曼冰河末端巨大的灰色冰河湖。', docMap:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/canterbury/places/aoraki-mount-cook-national-park/tracks/tasman-glacier-view/', img:'https://www.aa.co.nz/content/dam/nzaa/02-services/travel/editorial-locations/Canterbury/kuno-schweizer-3tVbuvA2emE-unsplash-1.jpg'}), 
+  S('Tyne Street','attraction','歐瑪魯老城區核心。完整保存19世紀維多利亞式白色古典建築。',{tags:['必拍'], fullDesc:'歐瑪魯老城區的核心街道。這裡完整保存了 19 世紀末期因淘金熱與港口貿易而興建的維多利亞式白色奧瑪魯石（石灰岩）古典建築。如今進駐了許多復古二手書店、手工藝品店，充滿濃郁的英倫懷舊電影感。', img:'https://nikiinnewzealand.com/wp-content/uploads/2022/05/oamarusquare.jpg'}), 
+  S('Blue Penguin Colony','attraction','野生藍企鵝觀賞區。傍晚時分，企鵝會成群結隊游回岸邊。',{tags:['必拍'], hours:'依日落變動', note:'觀賞席約 $45 NZD，全區嚴禁攝影', fullDesc:'歐瑪魯最具代表性的野生藍企鵝保育觀賞區。傍晚時分，這群身高僅約 30 公分的可愛企鵝會成群結隊從小夜海中游回岸邊。園區設有階梯式看台，並提供專業英文生態解說服務。', img:'https://www.urbanwildlifetrust.org/wp-content/uploads/2021/07/Oamaru0023.jpg'}), 
+  S('Lune Lux','hotel','今晚住宿，歐瑪魯特色風格住宿。',{link:'https://www.booking.com/hotel/nz/lune-lux.html', linkLabel:'查看 Booking.com', fullDesc:'今晚住宿，歐瑪魯極具特色的風格住宿。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Oamaru_Historic_Area.jpg/640px-Oamaru_Historic_Area.jpg'})], 
+  moreSpots: [
+    S('Star and Garter','food','百年歷史復古餐酒館，主打紐西蘭頂級肋眼牛排與精釀啤酒。',{tags:['必吃'], hours:'11:30–21:00', fullDesc:'歐瑪魯百年歷史復古餐酒館，店內掛滿骨董裝飾，主打大份量紐西蘭頂級肋眼牛排與現調精釀啤酒。', img:'https://www.waitaki.govt.nz/files/assets/public/v/1/images/events/2023/soup-sipper/star-garter-sss-aug-23_8.jpg?w=1080', recDishes:'頂級肋眼牛排'}), 
+    S('The Better Batter NZ','food','深受碼頭工人喜愛的炸魚薯條老店，外皮金黃酥脆。',{tags:['必吃'], hours:'12:00–19:30 (一休)', fullDesc:'深受在地碼頭工人喜愛的炸魚薯條老店，外皮金黃酥脆，魚肉鮮嫩多汁。', img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/32/98/85/6e/caption.jpg?w=1100&h=1100&s=1', recDishes:'Blue Cod 炸魚'})]},
+{dayNum:'8', date:'9/20', weekday:'日', region:'巡洋・縫生靈', enRegion:'Oamaru → Dunedin', drive:'🚗 約 115 km / 1.5小時', title:'探秘 Tunnel Beach，古典晨韻', dayDesc:'穿梭於農夫市集與海貌奇景之間，感受 Dunedin 的建築底蘊', wear:'防風外套，沿岸海風較大', weatherIco:'🌤️', spots:[
+  S('Katiki Point Lighthouse','attraction','莫拉基半島南端燈塔。稀有黃眼企鵝與海獅棲息地。',{tags:['必拍'], hours:'07:30–17:30 (保護企鵝)', fullDesc:'位於莫拉基半島南端的高聳燈塔海岬。這裡是一處極其珍貴的野生動物保護區，是稀有的黃眼企鵝以及巨大的紐西蘭毛皮海獅的天然棲息地。', tip:'請嚴格與野生動物保持安全距離。', img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1b/02/fd/71/photo4jpg.jpg?w=1200&h=-1&s=1'}), 
+  S('Tunnel Beach','activity','海蝕地形奇景。步道沿懸崖下行，終點為神秘岩石隧道。',{tags:['必拍'],dur:'來回約1.5小時', fullDesc:'南島最為震撼的海蝕地形奇景之一。此步道沿著陡峭的金黃色砂岩懸崖一路下行，步道終點為一處手工鑿通的神秘岩石隧道，穿過隧道即可抵達隱密的分裂沙灘。', tip:'回程是一段連續且頗有坡度的陡峭上坡路。強烈建議查詢當日潮汐表，選擇退潮時段（Low Tide）前往，此時神祕沙灘才會完全暴露。', docMap:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/dunedin-area/tracks/tunnel-beach-track/', img:'https://cdn.sanity.io/images/n1o990un/production/d69da66f268d1a2c7c15c50075e73dc70c7e1c66-1200x900.jpg'}), 
+  S('First Church of Otago','attraction','但尼丁最傑出的哥德復興式教堂。56公尺鏤空尖塔。',{tags:['必拍'], hours:'10:00–16:00', note:'免費參觀', fullDesc:'但尼丁最傑出的哥德復興式教堂地標。由名建築師設計，於 1873 年完工，其精雕細琢的白色奧瑪魯石材外牆與高達 56 公尺的優雅鏤空尖塔，直插雲霄。', img:'https://simonfieldhouse.com/wp-content/uploads/2013/04/First-Church-of-Otago-Dunedin-Simon-Fieldhouse-1.jpg'}), 
+  S('Bluestone On George','hotel','今晚住宿，位於但尼丁市中心，步行可達多數景點。',{link:'https://www.bluestonedunedin.co.nz/', linkLabel:'查看官網', fullDesc:'今晚住宿，位於但尼丁市中心喬治街附近，步行可達多數景點。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Dunedin_George_Street.jpg/640px-Dunedin_George_Street.jpg'})], 
+  moreSpots: [
+    S('Oamaru Farmers\' Market','shopping','歷史港區旁的在地農夫市集。',{tags:['必買'], hours:'週六 09:30–13:00', fullDesc:'每週六早上限定開放的在地農夫市集，聚集了奧塔哥地區的小農、起司工匠與手作職人。', img:'https://waitakinz.com/assets/Tourism-Operators/Oamaru-Farmers-Market/OFM-11__ScaleWidthWzkwMF0.jpg'}), 
+    S('Rising Sun Dumplings','food','但尼丁市中心受歡迎的現代中式麵食館。主打手工現包煎餃。',{tags:['必吃'], hours:'11:30–21:00', fullDesc:'但尼丁市中心大受學生與當地年輕人歡迎的現代中式麵食館。主打手工現包、皮 Q 餡多汁的爆漿煎餃與酸辣麵。', img:'https://img.cdn4dd.com/cdn-cgi/image/fit=cover,width=600,height=400,format=auto,quality=80/https://doordash-static.s3.amazonaws.com/media/store/header/75a63dde-f625-4797-8a67-899f165b07fa.jpg', recDishes:'豬肉韭菜煎餃'})]},
+{dayNum:'9', date:'9/21', weekday:'一', region:'逐風・半島行', enRegion:'Otago Peninsula', drive:'🚗 半島來回約 60 km / 1.5小時', gas:'⛽ Dunedin Pak\'nSave 採買加滿', title:'Otago Peninsula 生態，與信天翁共舞', dayDesc:'乘船出海追尋生態奇蹟，在 Sandfly Bay 記錄生命躍動', wear:'防風防水外套，半島風大且天候多變', weatherIco:'⛅', spots:[
+  S('Monarch Wildlife Cruises','activity','頂級海洋生態遊船。近距離仰望翼展3公尺的皇家信天翁翱翔。',{tags:['必拍'], hours:'依預約班次', note:'依行程約 $60-$120 NZD', fullDesc:'全紐西蘭最頂級的海洋生態遊船體驗之一。從小港口出發，航行至奧塔哥半島陡峭岬角海域。在船上可以近距離仰望這群翼展超過 3 公尺的皇家信天翁在狂風中翱翔的英姿。', img:'https://www.nztravelorganiser.com/wp-content/uploads/2019/09/dunedin-activities.jpg'}), 
+  S('Sandfly Bay','activity','隱密野性海灘。需徒步穿越陡峭沙丘，經常有海獅在沙灘睡覺。',{tags:['必拍'],dur:'來回約1.5小時', fullDesc:'隱密且充滿野性美的僻靜海灘。要抵達海岸，必須先徒步穿越一段巨大且陡峭的白色沙丘地形。這裡因經常有巨大的紐西蘭海獅在沙灘上睡覺、社交而聞名。', tip:'法規嚴格規定必須與海獅保持至少 20 公尺安全距離。', docMap:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/dunedin-area/tracks/sandfly-bay-track/', img:'https://dunedinattractions.nz/images/sandfly-bay/hero.jpg'}), 
+  S('Bluestone On George','hotel','連住第二晚。',{link:'https://www.bluestonedunedin.co.nz/', linkLabel:'查看官網', fullDesc:'連住第二晚。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Dunedin_George_Street.jpg/640px-Dunedin_George_Street.jpg'})], 
+  moreSpots: [
+    S('Beam Me Up Bagels','food','但尼丁極具名氣的手工紐約式貝果專賣店。',{tags:['必吃'], hours:'08:00–14:30', fullDesc:'但尼丁極具名氣的手工紐約式貝果專賣店。主打每天清晨新鮮現燙現烤、口感紮實有嚼勁的貝果。', img:'https://asset.turboweb.co.nz/152/cache/file/b2ghq7ar6rlw1uxeovgz/1a6a5458b8c71af765cc20c7e24ad633/IMG_8079.jpeg', recDishes:'鮭魚乳酪貝果'}), 
+    S('Plato','food','殿堂級海鮮餐廳，菜單依當日現撈漁獲彈性調整。',{tags:['必吃'], hours:'18:00起 (一休)', note:'強烈建議提前預訂', fullDesc:'但尼丁首屈一指的殿堂級海鮮餐廳，坐落於海港碼頭旁的一棟復古建築內。菜單依當日漁船捕撈的現撈漁獲彈性調整。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgVI9iwdwtgfC9idPmlBr8Piem59_Bb8Px4vjx8YMFicM2l5nyM3BPCnib&s=10', recDishes:'每日現撈漁獲 (Catch of the day)'}), 
+    S('Pak\'nSave Dunedin','shopping','於此進行大補給，並領取加油折價券。',{tags:['必買'], hours:'07:00–22:00', fullDesc:'紐西蘭公認物價最便宜的黃色連鎖巨型倉儲式超市。由於接下來將深入峽灣等偏遠地區，建議在但尼丁進行最大規模的食材大補給。', img:'https://upload.wikimedia.org/wikipedia/commons/a/a5/Pak%27n_Save_Wanganui.JPG'})]},
+{dayNum:'10', date:'9/22', weekday:'二', region:'尋味・向水岸', enRegion:'Dunedin → Te Anau', drive:'🚗 約 290 km / 3.5小時', title:'品味南島晨韻，啟程 Te Anau 靜謐時光', dayDesc:'用 Dunedin 人氣早午餐喚醒味蕾，驅車前往峽灣門戶', wear:'保暖外套，湖區日夜溫差明顯', weatherIco:'🌥️', spots:[
+  S('Lake Te Anau','attraction','南島第一大湖，前往米佛峽灣的門戶。西側對岸是原始溫帶雨林。',{tags:['必拍'], fullDesc:'紐西蘭第二大湖、南島第一大湖。蒂阿瑙湖是通往宏偉的米佛峽灣與峽灣國家公園的咽喉門戶。相較於觀光氣息濃厚的瓦卡蒂普湖，這裡多了一份與世隔絕的莊嚴與靜謐。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Lake_Te_Anau_New_Zealand.jpg/640px-Lake_Te_Anau_New_Zealand.jpg'}), 
+  S('Marakura Wharf','attraction','蒂阿瑙小鎮湖畔木製老碼頭。捕捉湖景最經典的攝影取景點。',{tags:['必拍'], fullDesc:'位於蒂阿瑙小鎮湖畔步行道旁的一座古樸木製老碼頭。這裡木棧道朝湖心延伸，是捕捉蒂阿瑙湖景最經典的攝影取景點。', img:'https://cdn.prod.rexby.com/image/b16fbf9e5f954b428213c515635ba3bf?format=webp&width=1080&height=1350&quality=80'}), 
+  S('Black\'s Hut','hotel','今晚住宿。湖濱小屋，就在蒂阿瑙湖畔，附熱水浴缸。5.0分評等。',{link:'https://www.airbnb.com/rooms/52614454', linkLabel:'查看 Airbnb 房源', fullDesc:'今晚住宿。2022年新建的湖濱小屋，就在蒂阿瑙湖畔，兩間各自獨立的臥室與衛浴、附熱水浴缸（冷涼季節升溫較慢，建議提早入住讓水溫達標）。5.0分評等。', img:'https://a0.muscache.com/im/pictures/miso/Hosting-52614454/original/18a29ea2-3bf9-4b93-9cdc-e44fcdd7405b.jpeg?im_w=720'})], 
+  moreSpots: [
+    S('Patti\'s & Cream Diner','food','殿堂級早午餐，以極致邪惡的手工漢堡與美式冰淇淋聞名。',{tags:['必吃'], hours:'08:00–15:00', fullDesc:'但尼丁殿堂級早午餐推薦，以極致邪惡的手工漢堡與自家製美式冰淇淋聞名。', img:'https://images.squarespace-cdn.com/content/v1/637433a81477ab05e9343293/393fbcc0-5984-4baf-b815-f5c06f722cb0/patti%27s+%26+cream+february+2023-31.JPG', recDishes:'手打美式漢堡、手工冰淇淋'})]},
+{dayNum:'11', date:'9/23', weekday:'三', region:'入林・探祕境', enRegion:'Te Anau', drive:'🚗 單趟約 10 km / 15分', gas:'⛽ 出發峽灣或長途前於 NPD 加滿', title:'深入 Kepler Track，傾聽森林微語', dayDesc:'踏上紐西蘭頂級步道，在繁茂雨林與湖光山色中深度森呼吸', wear:'全套防水裝備＋保暖衣物，山區多變', weatherIco:'🌦️', spots:[
+  S('Kepler Track Trail','activity','九大偉大健行步道。穿過原生山毛櫸森林，抵達 Brod Bay 折返。',{tags:['必拍'],dur:'約4–6小時', fullDesc:'紐西蘭官方指定的「九大偉大健行步道」之一。從小鎮控制閘門出發，沿著蔚藍的蒂阿瑙湖畔穿過長滿青苔、宛如阿凡達魔幻世界的高聳原生山毛櫸原始森林，抵達 Brod Bay 沙灘折返。', tip:'出發前必須至小鎮 DOC 旅客中心確認當日高山天氣與雪線警示。防風防水外殼、防滑登山鞋為絕對必備。', park:'步道起點 Kepler Track Car Park 設有大型免費停車場。', docMap:'https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/tracks/kepler-track/', img:'https://tourexotico.com/wp-content/uploads/2022/11/kepler11.jpg'}), 
+  S('Black\'s Hut','hotel','連住第二晚，回到湖畔小屋泡熱水浴缸放鬆。',{link:'https://www.airbnb.com/rooms/52614454', linkLabel:'查看 Airbnb 房源', fullDesc:'連住第二晚，凱普勒步道健行後回到湖畔小屋泡熱水浴缸放鬆。入住透過智慧門鎖自助辦理。', img:'https://a0.muscache.com/im/pictures/miso/Hosting-52614454/original/18a29ea2-3bf9-4b93-9cdc-e44fcdd7405b.jpeg?im_w=720'})], 
+  moreSpots: []},
+{dayNum:'12', date:'9/24', weekday:'四', region:'御風・俯瞰城', enRegion:'Te Anau → Queenstown', drive:'🚗 約 170 km / 2小時', title:'登頂 Queenstown 天際線與光影', dayDesc:'由 Deer Park Heights 絕美視角，搭配義式冰淇淋，收攬百萬美景', wear:'輕便外套即可，皇后鎮市區較和緩', weatherIco:'☀️', spots:[
+  S('Lake Wakatipu Viewpoint','attraction','卓越山脈的鋸齒狀山脊線與寶藍色湖水形成極具張力的對比。',{tags:['必拍'], fullDesc:'位於通往格蘭諾奇公路起點不遠處的路邊高處觀景點。從這個觀景點看過去，卓越山脈的鋸齒狀山脊線與寶藍色湖水形成極具戲劇張力的對比。', img:'https://www.campervannewzealand.co.nz/assets/img/blog/564/shutterstock_789431650-compressed.jpg'}), 
+  S('Deer Park Heights','attraction','私人牧場觀景區，可近距離接觸鹿群，俯瞰皇后鎮全景。',{tags:['必拍'], hours:'日間開放', note:'每車約 $55 NZD，需線上預約', fullDesc:'私人牧場觀景區，可近距離接觸鹿群，並俯瞰瓦卡蒂普湖與皇后鎮全景，也是多部電影取景地。', img:'https://scontent-xxc1-1.xx.fbcdn.net/v/t39.30808-6/498271435_3838751466454752_5305341638292454672_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1536&ctp=s2048x1536&_nc_cat=101&ccb=1-7&_nc_sid=aa7b47&_nc_ohc=eXYXDvafWzYQ7kNvwEzRwO-&_nc_oc=AdpnuVlkHgbBYgtfbm_COr-ueg_G7f_2qxQh9wGs4oLzE33zxqKBhkN4Z1yxLZxM4zYlNiE6rc_OtaCTrTd2EFsp&_nc_zt=23&_nc_ht=scontent-xxc1-1.xx&_nc_gid=7VvAF3uo5gYs9J44jng6kQ&_nc_ss=7b2a8&oh=00_AQB9eoDtE9CRNn5Sxk0GS2D_DnuRBVx8TjyKj1dsHj8T6Q&oe=6A592036'}), 
+  S('Queenstown Skyline','attraction','搭乘空中纜車直達鮑勃峰山頂。鳥瞰皇后鎮經典殿堂級視角。',{tags:['必拍'], hours:'09:30–20:00', note:'成人纜車約 $53 NZD', fullDesc:'搭乘南半球最陡峭的空中纜車直達鮑勃峰山頂。山頂觀景台是鳥瞰皇后鎮最經典的殿堂級視角：整片呈 Z 字型的瓦卡蒂普湖、卓越山脈一覽無遺。', img:'https://queenstown.skyline.co.nz/cdn-cgi/image/quality=75,width=1920,height=1080,f=auto,fit=cover/https://media.skyline.co.nz/queenstown/media/uploads/2023/11/12135919/Skyline-Queenstown_Gondola_Remarkables_M.png'}), 
+  S('Goldrush Escape','hotel','今晚住宿。Goldfield Heights 現代2房公寓，主臥眺望瓦卡蒂普湖。',{link:'https://www.airbnb.com.tw/rooms/16826185', linkLabel:'查看 Airbnb 房源', fullDesc:'今晚住宿。位於 Goldfield Heights 的現代2房公寓，客廳與主臥皆可眺望瓦卡蒂普湖與 The Remarkables 山景，距機場、超市與市區車程約10分鐘。', img:'https://a0.muscache.com/im/pictures/bc4e16f4-6a65-4f6e-8576-bd063d744ec1.jpg?im_w=720'})], 
+  moreSpots: [
+    S('Anita Gelato','food','來自國際名店，主打極致濃郁的手工義式冰淇淋。',{tags:['必吃'], hours:'09:00–22:30', fullDesc:'來自國際名店，主打極致濃郁的手工義式冰淇淋與豐富淋醬。', img:'https://media.timeout.com/images/105899787/image.jpg', recDishes:'帕芙洛娃雪酪'}), 
+    S('Patagonia Chocolate','food','南島巧克力霸主，酸甜水果雪酪搭配無敵湖景是一絕。',{tags:['必吃'], hours:'09:00–21:00', fullDesc:'南島巧克力霸主，其榛果巧克力與酸甜水果雪酪搭配無敵湖景是一絕。', img:'https://ak-d.tripcdn.com/images/1mi2z224x99lpaw60F649.jpg?proc=source/trip', recDishes:'榛果巧克力冰淇淋'}), 
+    S('Mrs Ferg Gelateria','food','Fergburger 帝國旗下冰淇淋店，份量驚人。',{tags:['必吃'], hours:'08:00–23:00', fullDesc:'Fergburger 帝國旗下的冰淇淋店，份量驚人。', img:'https://images.happycow.net/venues/1024/10/64/hcmp106464_635138.jpeg', recDishes:'手工冰淇淋'}), 
+    S('Duck Island Ice Cream','food','以各種瘋狂且極具創意的奇特口味聞名。',{tags:['必吃'], hours:'10:00–22:00', fullDesc:'以各種瘋狂且極具創意的奇特口味聞名的超人氣冰淇淋店。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ_C-oynyYX2_gFjF30i_yMlIUXQHBJhgnwB1amIG9lOFIS8jiqQLWvy8M&s=10', recDishes:'烤棉花糖冰淇淋'})]},
+{dayNum:'13', date:'9/25', weekday:'五', region:'淘金・尋古光', enRegion:'Arrowtown', drive:'🚗 單趟約 20 km / 20分', title:'Arrowtown 的時光倒流，舌尖上的狂歡', dayDesc:'漫步秋意漸濃的淘金小鎮，用極致罪惡的經典漢堡與烘焙犒賞自己', wear:'輕便保暖外套，市區逛街為主', weatherIco:'🌤️', spots:[
+  S('Arrow Town','attraction','保存極為完好、充滿傳奇的 19 世紀歷史淘金小鎮。',{tags:['必拍'], fullDesc:'保存得極為完好、充滿傳奇色彩的 19 世紀歷史淘金小鎮。走在落葉繽紛的白金漢街上，兩旁盡是古老精緻的木造與石造老房子。', img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/04/6d/ef/72/arrowtown-s-historic.jpg?w=600&h=400&s=1'}), 
+  S('Goldrush Escape','hotel','連住第二晚。',{link:'https://www.airbnb.com.tw/rooms/16826185', linkLabel:'查看 Airbnb 房源', fullDesc:'連住第二晚。公寓不含早餐，需自行採買，附平面電視／Netflix，戶外露台適合晴天小酌看山景。', img:'https://a0.muscache.com/im/pictures/bc4e16f4-6a65-4f6e-8576-bd063d744ec1.jpg?im_w=720'})], 
+  moreSpots: [
+    S('Remarkable Sweet Shop','shopping','指標性復古糖果專賣店。傳統手工軟糖是最受歡迎的伴手禮。',{tags:['必買','必拍'], hours:'09:30–17:30', fullDesc:'位於箭鎮與皇后鎮鬧區的指標性復古糖果專賣店。店內裝潢高聳，整面牆擺滿了來自世界各地的色彩繽紛糖果。傳統手工軟糖是最受歡迎的精緻伴手禮。', img:'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/1c/dd/7c/04/our-lovely-new-arrowtown.jpg?w=1200&h=-1&s=1'}), 
+    S('Fergburger','food','國際地標級名店，漢堡體積巨大、麵包現烤，肉厚實多汁。',{tags:['必吃'], hours:'08:00–04:30', note:'建議提前電話預訂以免久候', fullDesc:'享譽全球的國際地標級名店，排隊人潮幾乎不分晝夜，其漢堡體積巨大、麵包每日現烤、牛肉漢堡肉厚實多汁。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCd8zkTmF2wTAhyb7xVMhZnrEcr6uQPsd64ctLJHUPDfY086EvVxr9xFU7&s=10', recDishes:'The Fergburger'}), 
+    S('Fergbaker','food','緊鄰 Fergburger 隔壁的同集團頂級歐式烘焙坊。傳統肉派評價極高。',{tags:['必吃'], hours:'06:00–02:00', fullDesc:'緊鄰 Fergburger 隔壁的同集團頂級歐式烘焙坊。店內空氣中瀰漫著濃郁的奶油與烘焙香氣，售賣的紐西蘭傳統鹿肉派、奶油雞肉派評價極高。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-hQ9PnBYlaEFh7mXVvpIykQtvG9InJQpVuzMJ82RCV37u-8zvtGHRyBY&s=10', recDishes:'鹿肉派 (Venison Pie)'})]},
+{dayNum:'14', date:'9/26', weekday:'六', region:'魔戒・極致味', enRegion:'Glenorchy', drive:'🚗 單趟約 45 km / 45分', title:'Glenorchy 的純粹荒野，頂級饗宴', dayDesc:'深入世界盡頭的電影級大景，於 Queenstown 以頂級饗宴為旅程完美作結', wear:'輕便外套＋防風層，湖畔風較大', weatherIco:'⛅', spots:[
+  S('Glenorchy Wharf','attraction','開往格蘭諾奇，終點紅瓦小木屋是《魔戒》中艾辛格的取景大本營。',{tags:['必拍'], fullDesc:'從皇后鎮開往格蘭諾奇，終點的格蘭諾奇老碼頭矗立著一座標誌性的紅瓦小木屋，背後是氣勢磅礡的達特河谷雪山，是《魔戒》中「艾辛格」的取景大本營。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDWp7j-wLjtRFcHson-Oqcii7ctv4m7m6eZk-YsK5ThvJznkKDqLsglnY&s=10'}), 
+  S('Goldrush Escape','hotel','連住第三晚，退房前整理行李。',{link:'https://www.airbnb.com.tw/rooms/16826185', linkLabel:'查看 Airbnb 房源', fullDesc:'連住第三晚，也是本次旅程最後一晚住宿。退房時間為上午10點前，隔天前往機場僅約10分鐘車程。', img:'https://a0.muscache.com/im/pictures/bc4e16f4-6a65-4f6e-8576-bd063d744ec1.jpg?im_w=720'})], 
+  moreSpots: [
+    S('Remarkable Market','shopping','皇后鎮近郊在地假日市集。',{tags:['必買'], hours:'每週六 09:00–14:00', fullDesc:'逢週六在皇后鎮近郊 Frankton 開放的在地假日市集。匯集了手作藝術家、古董商與在地小農。', img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN8mRbvFTeIbdAswlmSAPu1v-C308EVliTejdDbqEKh-0X5Gp0XqNzd7ut&s=10'}), 
+    S('Jervois Steak House','food','最高檔頂級美式牛排館，嚴選 Wakanui 牛肉。',{tags:['必吃'], hours:'17:00–22:00', note:'強烈建議提前線上訂位', fullDesc:'皇后鎮最高檔的頂級美式高級牛排館，嚴選紐西蘭頂級熟成 Wakanui 牛肉。', img:'https://www.jervoissteakhouse.co.nz/media/pages/story/c05b98f51d-1764014775/jsh-qt-board.jpg', recDishes:'Wakanui 熟成肋眼牛排'}), 
+    S('Flame Bar & Grill','food','超大份量、高 CP 值的窯烤秘製豬肋排。',{tags:['必吃'], hours:'12:00–22:30', fullDesc:'以超大份量、高 CP 值的窯烤秘製豬肋排與海陸雙拼餐酒館著稱。', img:'https://images.myguide-cdn.com/md/queenstown/companies/flame-bar-and-grill/large/flame-bar-and-grill-703896.jpg', recDishes:'秘製窯烤豬肋排'})]},
+{dayNum:'15', date:'9/27', weekday:'日', region:'賦歸・長白雲', enRegion:'Queenstown Departure', drive:'🚗 約 10 km / 15分', title:'告別南十字星，將壯闊山河銘記於心', dayDesc:'帶著滿載視覺與味覺的史詩記憶，從 Queenstown 起飛圓滿南島紀元', wear:'機艙內較涼建議薄長袖', weatherIco:'☀️', spots:[
+  S('NZ630 ZQN→AKL','transport','14:15 皇后鎮起飛，16:05 抵達奧克蘭。請提前 2 小時還車與登機。',{dur:'約1.5小時', fullDesc:'14:15 由皇后鎮機場起飛，16:05 抵達奧克蘭國際機場。請提前至少 2 小時辦理國內線登機與自駕車還車手續，結束這段完美的南島自駕旅程。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Queenstown_Airport_Terminal.jpg/640px-Queenstown_Airport_Terminal.jpg'}), 
+  S('CI54 AKL→BNE→TPE','transport','20:35 奧克蘭起飛，經布里斯本轉機，隔日(9/28)約 05:25 抵達桃園。',{dur:'約14小時', fullDesc:'20:35 奧克蘭起飛，經布里斯本轉機，隔日(9/28)約 05:25 抵達桃園。', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Air_New_Zealand_A320-200_ZK-OAB_ZQN.jpg/640px-Air_New_Zealand_A320-200_ZK-OAB_ZQN.jpg'})], 
+  moreSpots: [
+    S('市區／機場周邊','shopping','搭機前最後衝刺血拼時間。',{tags:['必買'], fullDesc:'搭機離開南島前的最後衝刺血拼時間。可以利用上午在市區或機場旁的連鎖大賣場，補齊尚未購足的麥蘆卡蜂蜜或巧克力。', img:'https://upload.wikimedia.org/wikipedia/commons/a/a5/Pak%27n_Save_Wanganui.JPG'})]}
+];
+
+/* ============ 筆記/評論系統 (LocalStorage) ============ */
+let notesStore = JSON.parse(localStorage.getItem('nz_notes')) || {};
+function saveNote(idx) {
+  const text = document.getElementById('note-input-'+idx).value;
+  notesStore[idx] = text.trim();
+  localStorage.setItem('nz_notes', JSON.stringify(notesStore));
+  renderDayContent(); 
+}
+function toggleEditNote(event, idx) {
+  event.stopPropagation();
+  const editArea = document.getElementById('edit-note-'+idx);
+  const toggleBtn = document.getElementById('btn-note-'+idx);
+  if (editArea.style.display === 'none') {
+    editArea.style.display = 'block';
+    if(toggleBtn) toggleBtn.style.display = 'none';
+  } else {
+    editArea.style.display = 'none';
+    if(toggleBtn) toggleBtn.style.display = 'inline-block';
+  }
+}
+
+/* ============ RENDER: ITINERARY ============ */
+const dayScroll = document.getElementById('dayScroll');
+const dayContent = document.getElementById('dayContent');
+let activeDay = 0;
+
+function mapsLink(name){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' New Zealand'); }
+
+function renderDayChips(){
+  dayScroll.innerHTML = days.map((d,i)=>`
+    <div class="day-chip ${i===activeDay?'active':''}" data-i="${i}" onclick="setActiveDay(${i})">
+      <div class="d">${d.date}</div>
+      <div class="m">週${d.weekday}</div>
+    </div>`).join('');
+}
+
+function setActiveDay(i) {
+  activeDay = i;
+  renderDayChips();
+  renderDayContent();
+  document.getElementById('view-itinerary').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function toggleSpotDetails(idx) {
+  const card = document.getElementById('spot-card-'+idx);
+  if(card) card.classList.toggle('open');
+}
+
+function spotCardHTML(spot, idx, isMainSpot){
+  const c = CAT[spot.cat];
+  const badges = [];
+  if(spot.tags){
+    spot.tags.forEach(t=>{
+      if(t==='必吃') badges.push('<span class="badge b-eat">🍴 必吃</span>');
+      if(t==='必買') badges.push('<span class="badge b-buy">🎁 必買</span>');
+      if(t==='必拍') badges.push('<span class="badge b-photo">📸 必拍</span>');
+    });
+  }
+  
+  const infoBits = [];
+  if(spot.dur) infoBits.push(`<div class="info-item"><div class="k">建議停留</div><div class="v">${spot.dur}</div></div>`);
+  if(spot.hours) infoBits.push(`<div class="info-item"><div class="k">營業/開放時間</div><div class="v" style="color:#2f8a52;">${spot.hours}</div></div>`);
+  if(spot.note) infoBits.push(`<div class="info-item" style="grid-column: 1 / -1;"><div class="k">重要提點 / 門票</div><div class="v" style="font-weight:500; font-size:11.5px; color:#c1502f;">${spot.note}</div></div>`);
+  
+  let thumbImgs = [];
+  if (photoStore[idx] && photoStore[idx].length > 0) thumbImgs = photoStore[idx];
+  else if (spot.img) thumbImgs = [spot.img];
+  const bg = thumbImgs[0] || 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Lake_Hawea_New_Zealand.jpg/640px-Lake_Hawea_New_Zealand.jpg';
+
+  let savedNoteText = notesStore[idx] || '';
+  let displayInfo = '';
+  if (spot.customInfo && savedNoteText) { displayInfo = spot.customInfo + '<hr style="border:none; border-top:1px dashed #ff8a72; margin:10px 0; opacity:0.3;"><span style="color:#6b7686; font-weight:700;">✏️ 您的個人筆記：</span><br>' + savedNoteText.replace(/\n/g, '<br>'); } 
+  else if (spot.customInfo) { displayInfo = spot.customInfo; } 
+  else if (savedNoteText) { displayInfo = '<span style="color:#6b7686; font-weight:700;">✏️ 您的個人筆記：</span><br>' + savedNoteText.replace(/\n/g, '<br>'); }
+
+  let customInfoBox = '';
+  if (displayInfo) {
+    customInfoBox = `<div class="custom-info-box" onclick="event.stopPropagation()"><b>💡 資訊與筆記：</b><br>${displayInfo}<button onclick="toggleEditNote(event, ${idx})" style="position:absolute; top:8px; right:8px; background:none; border:none; cursor:pointer; font-size:12px; opacity:0.6;">✏️ 編輯</button></div>`;
+  }
+
+  let noteEditArea = `<div class="note-edit-area" style="margin-top:10px; display:none;" id="edit-note-${idx}" onclick="event.stopPropagation()"><textarea id="note-input-${idx}" placeholder="記下攻略、必點菜單或提醒..." style="width:100%; border:1px solid var(--line); border-radius:8px; padding:8px; font-size:12px; font-family:inherit; resize:vertical; min-height:60px; outline:none; margin-bottom:6px;">${savedNoteText}</textarea><div style="display:flex; gap:6px;"><button onclick="saveNote(${idx})" style="padding:6px 14px; font-size:11px; background:var(--blue); color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:700;">💾 儲存筆記</button><button onclick="toggleEditNote(event, ${idx})" style="padding:6px 14px; font-size:11px; background:#f2f3ec; color:var(--ink); border:none; border-radius:6px; cursor:pointer; font-weight:700;">取消</button></div></div>${!displayInfo ? `<button class="btn-note-toggle" onclick="toggleEditNote(event, ${idx})" style="background:transparent; border:1px dashed #c1c8cf; border-radius:999px; padding:6px 12px; font-size:11.5px; color:#6b7686; cursor:pointer; font-family:inherit; margin-top:6px; margin-bottom:10px;" id="btn-note-${idx}">➕ 添加評論或資訊</button>` : ''}`;
+
+  let miniStripHTML = thumbImgs.length > 0 ? `<div class="mini-photo-strip" onclick="event.stopPropagation();">` + thumbImgs.map((u, i) => `<div style="position:relative; display:inline-block;"><img src="${u}" onclick="openAttachModal('${u}')"><button onclick="removePhoto(event, ${idx}, ${i})" style="position:absolute; top:2px; right:2px; background:rgba(0,0,0,0.5); color:#fff; border:none; border-radius:50%; width:16px; height:16px; font-size:8px; cursor:pointer;">✕</button></div>`).join('') + `</div>` : '';
+
+  const pStrip = (photoStore[idx] && photoStore[idx].length) ? `<div class="photo-strip" onclick="event.stopPropagation()">` + photoStore[idx].map((u, i)=>`<div class="photo-item-wrap"><img src="${u}" onclick="openAttachModal('${u}')"><button onclick="removePhoto(event, ${idx}, ${i})" style="position:absolute; top:2px; right:2px; background:rgba(0,0,0,0.5); color:#fff; border:none; border-radius:50%; width:20px; height:20px; font-size:10px; cursor:pointer;">✕</button></div>`).join('') + `</div>` : '';
+
+  if (!isMainSpot) {
+    return `<div class="sub-spot-card" id="spot-card-${idx}"><div class="sub-spot-header" onclick="toggleSpotDetails(${idx})"><div class="sub-spot-header-content"><h4>${spot.name}</h4><p class="short-desc">${spot.desc}</p>${miniStripHTML}</div><div class="chevron">▼</div></div><div class="sub-spot-details-wrap"><div class="sub-spot-details" onclick="event.stopPropagation()"><p class="full-desc">${spot.fullDesc || spot.desc}</p>${spot.recDishes ? `<div class="dish-tag">🍲 必點推薦：${spot.recDishes}</div>` : ''}${badges.length?`<div class="badges" style="margin-bottom:6px;">${badges.join('')}</div>`:''}${infoBits.length?`<div class="info-grid">${infoBits.join('')}</div>`:''}${customInfoBox}${noteEditArea}<div class="action-row" style="margin-top:10px;"><a class="btn btn-map" href="${mapsLink(spot.name)}" target="_blank" rel="noopener">🗺️ 導航</a>${spot.link ? `<a class="btn btn-photo" href="${spot.link}" target="_blank" rel="noopener">🔗 ${spot.linkLabel}</a>` : `<button class="btn btn-photo" onclick="document.getElementById('file-${idx}').click()">📷 上傳照片</button>`}</div><input type="file" accept="image/*" id="file-${idx}" style="display:none" multiple onchange="handlePhoto(event, ${idx})">${pStrip}</div></div></div>`;
+  }
+
+  return `<div class="guide-card" id="spot-card-${idx}"><div class="guide-header" style="background-image:url('${bg}');" onclick="toggleSpotDetails(${idx})">${photoStore[idx] && photoStore[idx].length > 0 ? `<span class="own-badge" onclick="event.stopPropagation(); document.getElementById('file-${idx}').click()">✅ 你的實拍照片</span>` : `<button class="own-badge" style="border:none; cursor:pointer;" onclick="event.stopPropagation(); document.getElementById('file-${idx}').click()">📷 換成我的照片</button>`}<div class="guide-header-content"><span class="cat-label ${c.cls}">${c.emoji} ${c.label}</span><h3>${spot.name}</h3><p class="short-desc">${spot.desc}</p></div><div class="chevron">▼</div></div><div class="guide-details-wrap"><div class="guide-details" onclick="event.stopPropagation()"><p class="full-desc">${spot.fullDesc || spot.desc}</p>${customInfoBox}${noteEditArea}${badges.length?`<div class="badges">${badges.join('')}</div>`:''}${infoBits.length?`<div class="info-grid">${infoBits.join('')}</div>`:''}${spot.tip?`<div class="tip-box"><b>📸 拍照與自駕小解密：</b>${spot.tip}</div>`:''}${spot.docMap?`<div class="tip-box" style="background: linear-gradient(120deg,#e8f8ee,#fff); border-color:#8fd6c3; color:#22513f;"><b>🗺️ DOC 官方步道地圖與狀態：</b><a href="${spot.docMap}" target="_blank" rel="noopener" style="color:var(--blue); font-weight:700; text-decoration:underline;">點此開啟</a></div>`:''}${spot.park?`<div class="park-box"><b>🅿️ 停車＆自駕補給：</b>${spot.park}</div>`:''}<div class="action-row" style="margin-top:10px;"><a class="btn btn-map" href="${mapsLink(spot.name)}" target="_blank" rel="noopener">🗺️ 導航導出</a>${spot.link ? `<a class="btn btn-photo" href="${spot.link}" target="_blank" rel="noopener">🔗 ${spot.linkLabel}</a>` : `<button class="btn btn-photo" onclick="document.getElementById('file-${idx}').click()">📷 上傳照片</button>`}</div><input type="file" accept="image/*" id="file-${idx}" style="display:none" multiple onchange="handlePhoto(event, ${idx})">${pStrip}</div></div></div>`;
+}
+
+let photoStore = {};
+function handlePhoto(e, idx){
+  const files = Array.from(e.target.files || []);
+  if(!photoStore[idx]) photoStore[idx] = [];
+  files.forEach(f=>{ photoStore[idx].push(URL.createObjectURL(f)); });
+  renderDayContent();
+  setTimeout(()=>{ const card = document.getElementById('spot-card-'+idx); if(card) card.classList.add('open'); }, 50);
+}
+function removePhoto(e, idx, photoIdx) {
+  e.stopPropagation();
+  photoStore[idx].splice(photoIdx, 1);
+  renderDayContent();
+  setTimeout(()=>{ const card = document.getElementById('spot-card-'+idx); if(card) card.classList.add('open'); }, 50);
+}
+
+function openAttachModal(src) {
+  document.getElementById('attachModalImg').src = src;
+  document.getElementById('attachModal').classList.add('active');
+}
+function closeAttachModal() { document.getElementById('attachModal').classList.remove('active'); }
+
+function switchSubTab(dayIdx, tabType) {
+  const container = document.getElementById(`day-card-${dayIdx}`);
+  if (!container) return;
+  container.querySelectorAll('.spot-subtab').forEach(btn => btn.classList.toggle('active', btn.dataset.type === tabType));
+  container.querySelectorAll('.subtab-content').forEach(content => content.classList.toggle('active', content.dataset.type === tabType));
+}
+
+function renderDayContent(){
+  const d = days[activeDay];
+  let globalIdx = 0;
+  days.slice(0, activeDay).forEach(dd=> globalIdx += (dd.spots.length + (dd.moreSpots?dd.moreSpots.length:0)));
+  
+  let mainSpotsHTML = d.spots.map((s,i)=>spotCardHTML(s, globalIdx+i, true)).join('');
+  let offset = d.spots.length;
+  let secondarySpotsHTML = d.moreSpots && d.moreSpots.length ? d.moreSpots.map((s,i)=>spotCardHTML(s, globalIdx+offset+i, false)).join('') : '<div class="empty">此區域今天暫無排定額外推薦項目。</div>';
+
+  dayContent.innerHTML = `
+    <div class="day-card-head">
+      <div class="region">【Day ${d.dayNum}｜${d.date}】<br>${d.region}</div>
+      ${d.drive ? `<div class="drive-info">${d.drive}</div>` : ''}
+      ${d.gas ? `<div class="gas-info">${d.gas}</div>` : ''}
+      <h2>${d.title}</h2>
+      ${d.dayDesc ? `<div class="day-desc-box">${d.dayDesc}</div>` : ''}
+      <div class="weather-strip"><div class="ico">${d.weatherIco}</div><div class="txt"><b style="font-family:'Zen Kaku Gothic New', sans-serif; font-size:14px;">${d.enRegion}</b><br><span style="font-size:11.5px; opacity:0.85;">${d.wear}</span></div></div>
+      <div class="stay-line">🏡 ${d.spots.filter(s=>s.cat==='hotel').map(s=>s.name).join('、') || '—'}</div>
+    </div>
+    <div id="day-card-${activeDay}">
+      <div class="spot-subtabs"><button class="spot-subtab active" data-type="main" onclick="switchSubTab(${activeDay}, 'main')">📌 主要亮點</button><button class="spot-subtab" data-type="more" onclick="switchSubTab(${activeDay}, 'more')">🍽️ 美食購物 (${d.moreSpots ? d.moreSpots.length : 0})</button></div>
+      <div class="subtab-content active" data-type="main">${mainSpotsHTML}</div>
+      <div class="subtab-content" data-type="more" style="background:#f4f6f0; border-radius:0 0 var(--r-lg) var(--r-lg); padding:16px 12px 16px; margin-bottom:16px;">${secondarySpotsHTML}</div>
+    </div>
+  `;
+}
+
+/* ============ RENDER: ENHANCED LIVE WEATHER & OUTFIT ============ */
+const CITIES = {
+  'Wanaka': {lat:-44.7000, lon:169.1500, label:'瓦納卡'},
+  'Tekapo': {lat:-44.0058, lon:170.4790, label:'蒂卡波湖'},
+  'MtCook': {lat:-43.7340, lon:170.0960, label:'庫克山村'},
+  'Oamaru': {lat:-45.0966, lon:170.9700, label:'歐瑪魯'},
+  'Dunedin': {lat:-45.8788, lon:170.5028, label:'但尼丁'},
+  'TeAnau': {lat:-45.4131, lon:167.7186, label:'蒂阿瑙湖'},
+  'Queenstown': {lat:-45.0312, lon:168.6626, label:'皇后鎮'},
+};
+const WMO = {
+  0:['☀️','晴朗'],1:['🌤️','大致晴朗'],2:['⛅','局部多雲'],3:['☁️','多雲'],
+  45:['🌫️','有霧'],48:['🌫️','霧淞'],
+  51:['🌦️','毛毛雨'],53:['🌦️','毛毛雨'],55:['🌦️','強毛毛雨'],
+  61:['🌧️','小雨'],63:['🌧️','中雨'],65:['🌧️','大雨'],
+  71:['🌨️','小雪'],73:['🌨️','中雪'],75:['❄️','大雪'],
+  80:['🌦️','陣雨'],81:['🌧️','強陣雨'],82:['⛈️','劇烈陣雨'],
+  95:['⛈️','雷雨'],96:['⛈️','雷雨挾冰雹'],99:['⛈️','強雷雨挾冰雹'],
+};
+function wmoInfo(code){ return WMO[code] || ['🌡️','—']; }
+
+function getDynamicTip(temp, code) {
+  let tip = "";
+  if(temp < 10) tip += "🌡️ 氣溫較低，建議穿著保暖防風衣物。";
+  else if(temp > 20) tip += "🌡️ 氣溫舒適，可洋蔥式穿搭。";
+  else tip += "🌡️ 氣溫涼爽，建議攜帶薄外套。";
+  
+  if([51,53,55,61,63,65,80,81,82,95,96,99].includes(code)) tip += " ☔ 有降雨機率，請務必攜帶雨具！";
+  if([0,1,2].includes(code)) tip += " 🕶️ 紫外線較強，請注意防曬與配戴墨鏡。";
+  if([71,73,75].includes(code)) tip += " ❄️ 降雪機率高，請注意保暖與行車安全！";
+  return tip;
+}
+
+function getUVStars(uv) {
+  if(!uv) return '未知';
+  if(uv <= 2) return '★☆☆☆☆ (低)';
+  if(uv <= 5) return '★★☆☆☆ (中)';
+  if(uv <= 7) return '★★★☆☆ (高)';
+  if(uv <= 10) return '★★★★☆ (甚高)';
+  return '★★★★★ (極高)';
+}
+
+let liveWeatherCache = {};
+async function loadLiveWeather(){
+  const wrap = document.getElementById('liveWeatherList');
+  if(!wrap) return;
+  wrap.innerHTML = Object.keys(CITIES).map(k=>`<div class="weather-day" id="live-${k}"><div class="date" style="width:auto; text-align:left;"><b style="font-size:12.5px;">${CITIES[k].label}</b></div><div class="mid"><div class="out">讀取中...</div></div></div>`).join('');
+  const timeEl = document.getElementById('liveWeatherTime');
+  if(timeEl) timeEl.textContent = '即時資料抓取中...';
+
+  await Promise.all(Object.keys(CITIES).map(async (k)=>{
+    const {lat, lon} = CITIES[k];
+    try{
+      const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m,precipitation,weather_code&daily=sunrise,sunset,uv_index_max&timezone=Pacific%2FAuckland`);
+      const data = await res.json();
+      liveWeatherCache[k] = data;
+    }catch(err){ liveWeatherCache[k] = null; }
+    renderOneLiveCity(k);
+  }));
+  if(timeEl) timeEl.textContent = '即時資料更新於：' + new Date().toLocaleString('zh-TW', {hour12:false});
+}
+
+function renderOneLiveCity(k){
+  const el = document.getElementById('live-'+k);
+  if(!el) return;
+  const data = liveWeatherCache[k];
+  if(!data || !data.current){ el.innerHTML = `<div class="mid"><div class="out">${CITIES[k].label}：暫時無法取得氣象資料</div></div>`; return; }
+  
+  const cw = data.current;
+  const [ico, desc] = wmoInfo(cw.weather_code);
+  const temp = Math.round(cw.temperature_2m);
+  const wind = cw.wind_speed_10m;
+  const precip = cw.precipitation;
+  const sr = data.daily && data.daily.sunrise ? data.daily.sunrise[0].substring(11, 16) : '--:--';
+  const ss = data.daily && data.daily.sunset ? data.daily.sunset[0].substring(11, 16) : '--:--';
+  const uv = data.daily && data.daily.uv_index_max ? getUVStars(data.daily.uv_index_max[0]) : '未知';
+  const tip = getDynamicTip(temp, cw.weather_code);
+  
+  const MW_TIMES = { 'Wanaka':'20:00~', 'Tekapo':'19:45~', 'MtCook':'20:00~', 'Oamaru':'--', 'Dunedin':'--', 'TeAnau':'20:30~', 'Queenstown':'20:15~' };
+  
+  el.innerHTML = `
+    <div style="display:flex; flex-direction:column; width:100%;">
+      <div style="display:flex; align-items:center; gap:12px; width:100%; border-bottom:1px dashed #eee; padding-bottom:10px; margin-bottom:10px;">
+        <div class="date" style="width:auto; text-align:left;"><b style="font-size:12.5px;">${CITIES[k].label}</b><span class="live-badge"><span class="dot"></span>即時</span></div>
+        <div class="ico">${ico}</div>
+        <div class="mid"><div class="place" style="font-size:14px; font-weight:900; white-space:nowrap;">${desc}</div><div class="out" style="font-size:11px; font-weight:700;">${temp}°C</div></div>
+        <div class="w-bot" style="text-align:right;">
+          <span style="display:block; font-size:10px;">風速 ${wind} km/h</span>
+          <span style="display:block; font-size:10px; color:#c1502f;">降雨 ${precip} mm</span>
+          <span style="display:block; font-size:10px; color:var(--teal);">UV ${uv}</span>
+        </div>
+      </div>
+      <div class="astro-box" style="margin-top:0;">
+        <span>🌅 日出 ${sr}</span>
+        <span>🌇 日落 ${ss}</span>
+        <span class="mw">🌌 銀河 ${MW_TIMES[k]}</span>
+      </div>
+      <div class="live-tip-box"><b>🧥 穿搭與裝備建議：</b><br>${tip}</div>
+    </div>
+  `;
+}
+
+/* ============ GUIDE LISTS ============ */
+let packData = {
+  '🎒 隨身背包':[{name:'護照＋機票／訂房憑證', qty:1, checked:false},{name:'國際駕照＋台灣駕照', qty:1, checked:false},{name:'行動電源＋備用電池', qty:2, checked:false},{name:'太陽眼鏡＋防曬乳', qty:1, checked:false},{name:'常備藥品', qty:1, checked:false}],
+  '👜 手提行李':[{name:'Sony A7C2 相機', qty:1, checked:false},{name:'大光圈風景鏡頭／變焦鏡', qty:2, checked:false},{name:'大容量記憶卡', qty:2, checked:false},{name:'機上保暖薄毯/外套', qty:1, checked:false}],
+  '🧳 托運行李（衣物防寒）':[{name:'Gore-Tex 防風防水外套', qty:1, checked:false},{name:'刷毛／羽絨保暖中層', qty:2, checked:false},{name:'防潑水保暖登山長褲', qty:3, checked:false},{name:'抓地力登山鞋（需清潔）', qty:1, checked:false},{name:'保暖毛帽＋厚手套＋圍巾', qty:1, checked:false}]
+};
+let shopData = [{name:'Manuka 麥蘆卡蜂蜜', qty:1, checked:false, img:null},{name:'美麗諾羊毛製品', qty:1, checked:false, img:null},{name:'Whittaker\'s 巧克力', qty:1, checked:false, img:null}];
+
+function renderPackList(){
+  const wrap = document.getElementById('packListWrap');
+  if(!wrap) return;
+  wrap.innerHTML = Object.keys(packData).map(cat=>`<div class="pack-cat"><div class="cat-title">🔹 ${cat}</div>${packData[cat].map((it,i)=>`<div class="pack-item ${it.checked?'checked':''}"><input type="checkbox" ${it.checked?'checked':''} onchange="togglePack('${cat}',${i})"><div class="name">${it.name}</div><div class="qty"><button onclick="changeQty('${cat}',${i},-1)">－</button><span>${it.qty}</span><button onclick="changeQty('${cat}',${i},1)">＋</button></div><button class="del" onclick="delPack('${cat}',${i})">✕</button></div>`).join('')}</div>`).join('') + `<div class="add-row"><select id="packCatSelect" style="border:1.5px solid var(--line); border-radius:999px; padding:9px 10px; font-size:12px; font-family:inherit;">${Object.keys(packData).map(c=>`<option value="${c}">${c}</option>`).join('')}</select><input type="text" id="newPackItem" placeholder="新增項目..."><button onclick="addPackItem()">＋</button></div>`;
+}
+function togglePack(cat,i){ packData[cat][i].checked = !packData[cat][i].checked; renderPackList(); }
+function changeQty(cat,i,delta){ packData[cat][i].qty = Math.max(1, packData[cat][i].qty+delta); renderPackList(); }
+function delPack(cat,i){ packData[cat].splice(i,1); renderPackList(); }
+function addPackItem(){ const cat = document.getElementById('packCatSelect').value; const input = document.getElementById('newPackItem'); if(input && input.value.trim()){ packData[cat].push({name:input.value.trim(), qty:1, checked:false}); renderPackList(); } }
+
+function renderShopList(){
+  const wrap = document.getElementById('shopListWrap');
+  if(!wrap) return;
+  wrap.innerHTML = shopData.map((it,i)=>`<div class="pack-item ${it.checked?'checked':''}"><input type="checkbox" ${it.checked?'checked':''} onchange="toggleShop(${i})">${it.img ? `<div style="position:relative; display:inline-block;"><img src="${it.img}" style="width:36px; height:36px; object-fit:cover; border-radius:6px; margin-right:4px;" onclick="openAttachModal('${it.img}')"><button onclick="removeShopImg(${i})" style="position:absolute; top:-4px; right:-2px; background:rgba(0,0,0,0.5); color:#fff; border:none; border-radius:50%; width:16px; height:16px; font-size:8px; cursor:pointer;">✕</button></div>` : ''}<div class="name">${it.name}</div><div class="qty"><button onclick="document.getElementById('shopFile-${i}').click()" style="background:transparent; font-size:14px; margin-right:4px; border:none; cursor:pointer;">📷</button><button onclick="changeShopQty(${i},-1)">－</button><span>${it.qty}</span><button onclick="changeShopQty(${i},1)">＋</button></div><button class="del" onclick="delShop(${i})">✕</button><input type="file" id="shopFile-${i}" accept="image/*" style="display:none" onchange="handleShopPhoto(event, ${i})"></div>`).join('') + `<div class="add-row"><input type="text" id="newShopItem" placeholder="新增購物項目..."><button onclick="addShopItem()">＋</button></div>`;
+}
+function handleShopPhoto(e, i){ const f = e.target.files[0]; if(f){ shopData[i].img = URL.createObjectURL(f); renderShopList(); } }
+function removeShopImg(i){ shopData[i].img = null; renderShopList(); }
+function toggleShop(i){ shopData[i].checked = !shopData[i].checked; renderShopList(); }
+function changeShopQty(i,delta){ shopData[i].qty = Math.max(1, shopData[i].qty+delta); renderShopList(); }
+function delShop(i){ shopData.splice(i,1); renderShopList(); }
+function addShopItem(){ const input = document.getElementById('newShopItem'); if(input && input.value.trim()){ shopData.push({name:input.value.trim(), qty:1, checked:false, img:null}); renderShopList(); } }
+
+/* ============ CUSTOM TRAVEL RULES ============ */
+let rulesData = [
+  { text: '<b>生物安全申報</b>：入境卡需誠實申報戶外裝備、登山鞋，鞋底務必清潔。', img: null },
+  { text: '<b>靠左行駛</b>：右駕靠左通行，山路多彎、單線橋需禮讓標誌方向。', img: null },
+  { text: '<b>國際駕照</b>：需攜帶台灣駕照＋國際駕照（IDP）。', img: null }
+];
+
+function renderRulesList() {
+  const wrap = document.getElementById('rulesListWrap');
+  if(!wrap) return;
+  wrap.innerHTML = rulesData.map((r, i) => `
+    <div class="rule-item" style="align-items:flex-start; background:#f9f9f9; padding:10px; border-radius:8px; border:1px solid #eee;">
+      <span class="dot" style="margin-top:2px;">●</span>
+      <div style="flex:1;">
+        <span>${r.text}</span>
+        <div style="margin-top:8px; display:flex; gap:8px;">
+          ${r.img ? `<button onclick="openAttachModal('${r.img}')" style="background:var(--teal); color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer; box-shadow:var(--shadow-sm);">🖼️ 檢視附圖</button>
+                     <button onclick="removeRuleImg(${i})" style="background:#f2f3ec; color:var(--ink); border:none; padding:6px 12px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer;">✕ 移除</button>` 
+                  : `<button onclick="document.getElementById('ruleFile-${i}').click()" style="background:#fff; border:1px dashed #ccc; color:var(--ink-soft); padding:6px 12px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer;">📷 新增附圖</button>`}
+          <input type="file" id="ruleFile-${i}" accept="image/*" style="display:none" onchange="handleRulePhoto(event, ${i})">
+        </div>
+      </div>
+      <button class="del" onclick="delRule(${i})" style="margin-top:2px;">✕</button>
+    </div>
+  `).join('') + `
+    <div class="add-row">
+      <input type="text" id="newRuleItem" placeholder="自行新增規範或提醒事項...">
+      <button onclick="addRuleItem()">＋</button>
+    </div>
+  `;
+}
+function handleRulePhoto(e, i) { const f = e.target.files[0]; if(f){ rulesData[i].img = URL.createObjectURL(f); renderRulesList(); } }
+function removeRuleImg(i) { rulesData[i].img = null; renderRulesList(); }
+function delRule(i) { rulesData.splice(i, 1); renderRulesList(); }
+function addRuleItem() { const input = document.getElementById('newRuleItem'); if(input && input.value.trim()){ rulesData.push({text: input.value.trim(), img: null}); renderRulesList(); } }
+
+/* ============ DYNAMIC DOCS/VOUCHERS ============ */
+let docsData = [
+  { ic: '✈️', t: '去程國際線 CI53', s: '9/11(五) 23:55 TPE → 9/12(六) 約18:25 AKL', chip: '已確認', link: '', img: null },
+  { ic: '✈️', t: '南島國內線 NZ617', s: '9/13 10:25 AKL → 12:20 ZQN', chip: '已確認', link: '', img: null },
+  { ic: '✈️', t: '南島國內線 NZ630', s: '9/27 14:15 ZQN → 16:05 AKL', chip: '已確認', link: '', img: null },
+  { ic: '✈️', t: '回程國際線 CI54', s: '9/27 AKL 出發 → 9/28(一) 抵達 TPE', chip: '已確認', link: '', img: null },
+  { ic: '🏨', t: 'Wanaka Lake View', s: '9/13–9/15・2晚・Airbnb', chip: '已確認', link: 'https://www.airbnb.com.tw/rooms/835936560022815796', img: null },
+  { ic: '🏨', t: 'Starview 88 - Tekapo', s: '9/15–9/17・2晚・Agoda', chip: '已確認', link: 'https://www.agoda.com/zh-tw/starview-88/hotel/lake-tekapo-nz.html', img: null },
+  { ic: '🏨', t: 'Mt Cook Motels', s: '9/17–9/19・2晚・官網辦理', chip: '已確認', link: 'https://www.hermitage.co.nz/stay/mt-cook-motels/', img: null },
+  { ic: '🏨', t: 'Lune Lux（Oamaru）', s: '9/19–9/20・1晚・Booking.com', chip: '已確認', link: 'https://www.booking.com/hotel/nz/lune-lux.html', img: null },
+  { ic: '🏨', t: 'Bluestone On George', s: '9/20–9/22・2晚・官網辦理', chip: '已確認', link: 'https://www.bluestonedunedin.co.nz/', img: null },
+  { ic: '🏨', t: 'Black\'s Hut', s: '9/22–9/24・2晚・Airbnb', chip: '已確認', link: 'https://www.airbnb.com/rooms/52614454', img: null },
+  { ic: '🏨', t: 'Goldrush Escape', s: '9/24–9/27・3晚・Airbnb', chip: '已確認', link: 'https://www.airbnb.com.tw/rooms/16826185', img: null },
+  { ic: '🚗', t: '自駕租車憑證', s: 'ZQN 機場取還車', chip: '待上傳', link: '', img: null }
+];
+
+function renderDocsList() {
+  const wrap = document.getElementById('docsListWrap');
+  if(!wrap) return;
+  wrap.innerHTML = docsData.map((d, i) => `
+    <div class="doc-item">
+      <div class="l" style="flex:1; cursor:pointer;" onclick="handleDocClick(${i})">
+        <div class="ic">${d.ic}</div>
+        <div>
+          <div class="t" style="${d.link && !d.img ? 'color:var(--blue); text-decoration:underline;' : ''}">${d.t}</div>
+          <div class="s">${d.s}</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; align-items:flex-end;">
+        <div class="chip" style="${d.img ? 'background:var(--blue); color:#fff;' : ''}">${d.img ? '憑證就緒' : d.chip}</div>
+        ${d.img ? `<button onclick="openAttachModal('${d.img}')" style="background:var(--blue); color:#fff; border:none; padding:6px 10px; border-radius:6px; font-size:11px; font-weight:900; cursor:pointer; white-space:nowrap; box-shadow:var(--shadow-sm);">📱 出示截圖</button>
+                   <button onclick="removeDocImg(${i})" style="background:transparent; color:#c1502f; border:none; padding:0; font-size:10px; font-weight:700; cursor:pointer; text-decoration:underline;">✕ 移除</button>`
+                : `<button onclick="document.getElementById('docFile-${i}').click()" style="background:#fff; border:1px dashed #ccc; color:var(--ink-soft); padding:5px 10px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; white-space:nowrap;">📎 上傳截圖</button>`}
+        <input type="file" id="docFile-${i}" accept="image/*" style="display:none" onchange="handleDocPhoto(event, ${i})">
+      </div>
+    </div>
+  `).join('');
+}
+function handleDocClick(i) { const d = docsData[i]; if(d.img) openAttachModal(d.img); else if(d.link) window.open(d.link, '_blank'); }
+function handleDocPhoto(e, i) { const f = e.target.files[0]; if(f){ docsData[i].img = URL.createObjectURL(f); renderDocsList(); } }
+function removeDocImg(i) { docsData[i].img = null; renderDocsList(); }
+
+/* ============ TABS ============ */
+function setTab(tab) {
+  document.querySelectorAll('.tab-btn, .nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll(`[onclick="setTab('${tab}')"]`).forEach(b => b.classList.add('active'));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-'+tab).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ============ INIT ============ */
+document.getElementById('spotCount').textContent = days.reduce((a,d)=>a+d.spots.length + (d.moreSpots?d.moreSpots.length:0),0);
+renderDayChips();
+renderDayContent();
+renderPackList();
+renderShopList();
+renderRulesList();
+renderDocsList();
+loadLiveWeather();
+</script>
+</body>
+</html>
